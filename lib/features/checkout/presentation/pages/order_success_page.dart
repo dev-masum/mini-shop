@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/router/app_routes.dart';
@@ -62,4 +62,3 @@ class OrderSuccessPage extends StatelessWidget {
     );
   }
 }
-

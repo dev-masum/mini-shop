@@ -32,7 +32,12 @@ class CartRepositoryImpl implements CartRepository {
       _analytics.trackError(e, st, reason: 'getCartItems_corrupted_reset');
       return const Success(<CartItem>[]);
     } catch (e, st) {
-      _logger.error(_tag, 'Unexpected error reading cart', error: e, stackTrace: st);
+      _logger.error(
+        _tag,
+        'Unexpected error reading cart',
+        error: e,
+        stackTrace: st,
+      );
       _analytics.trackError(e, st, reason: 'unexpected:getCartItems');
       return const Success(<CartItem>[]);
     }
@@ -41,17 +46,23 @@ class CartRepositoryImpl implements CartRepository {
   @override
   Future<Result<void>> saveCartItems(List<CartItem> items) async {
     try {
-      final models =
-          items.map(CartItemModel.fromEntity).toList(growable: false);
+      final models = items
+          .map(CartItemModel.fromEntity)
+          .toList(growable: false);
       await _localDataSource.saveCartItems(models);
       return const Success<void>(null);
     } on CacheException catch (e, st) {
       _analytics.trackError(e, st, reason: 'saveCartItems');
       return FailureResult<void>(Failure.cache(message: e.message));
     } catch (e, st) {
-      _logger.error(_tag, 'Unexpected error saving cart', error: e, stackTrace: st);
+      _logger.error(
+        _tag,
+        'Unexpected error saving cart',
+        error: e,
+        stackTrace: st,
+      );
       _analytics.trackError(e, st, reason: 'unexpected:saveCartItems');
-      return FailureResult<void>(const Failure.unexpected());
+      return const FailureResult<void>(Failure.unexpected());
     }
   }
 }

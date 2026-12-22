@@ -1,12 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/shimmer_box.dart';
 
 class ProductGridShimmer extends StatelessWidget {
-  const ProductGridShimmer({
-    super.key,
-    this.itemCount = 6,
-  });
+  const ProductGridShimmer({super.key, this.itemCount = 6});
 
   final int itemCount;
 
@@ -26,7 +23,9 @@ class ProductGridShimmer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: ShimmerBox(width: double.infinity, borderRadius: 0)),
+            Expanded(
+              child: ShimmerBox(width: double.infinity, borderRadius: 0),
+            ),
             Padding(
               padding: EdgeInsets.all(10),
               child: Column(

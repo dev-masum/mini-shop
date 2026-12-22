@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,21 +14,18 @@ class CartPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Your Cart'),
-      ),
+      appBar: AppBar(title: const Text('Your Cart')),
       body: BlocBuilder<CartCubit, CartState>(
         builder: (context, state) {
           if (state.isEmpty) {
             return EmptyStateView(
               icon: Icons.shopping_cart_outlined,
               title: 'Your cart is empty',
-              subtitle: 'Browse products and add your favorites to get started.',
+              subtitle:
+                  'Browse products and add your favorites to get started.',
               action: FilledButton(
                 onPressed: () => context.goNamed(AppRoutes.products.name),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(180, 46),
-                ),
+                style: FilledButton.styleFrom(minimumSize: const Size(180, 46)),
                 child: const Text('Start Shopping'),
               ),
             );
@@ -53,7 +50,9 @@ class CartPage extends StatelessWidget {
                             ..hideCurrentSnackBar()
                             ..showSnackBar(
                               const SnackBar(
-                                content: Text('Maximum available stock reached'),
+                                content: Text(
+                                  'Maximum available stock reached',
+                                ),
                               ),
                             );
                         }

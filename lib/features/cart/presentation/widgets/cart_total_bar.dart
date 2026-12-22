@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/utils/currency_formatter.dart';
 
@@ -77,10 +77,7 @@ class CartTotalBar extends StatelessWidget {
 }
 
 class _PriceRow extends StatelessWidget {
-  const _PriceRow({
-    required this.label,
-    required this.value,
-  });
+  const _PriceRow({required this.label, required this.value});
 
   final String label;
   final String value;
@@ -107,4 +104,3 @@ class _PriceRow extends StatelessWidget {
     );
   }
 }
-

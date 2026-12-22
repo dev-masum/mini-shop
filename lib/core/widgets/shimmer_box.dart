@@ -1,13 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ShimmerBox extends StatelessWidget {
-  const ShimmerBox({
-    super.key,
-    this.width,
-    this.height,
-    this.borderRadius = 8,
-  });
+  const ShimmerBox({super.key, this.width, this.height, this.borderRadius = 8});
 
   final double? width;
   final double? height;
@@ -36,4 +31,3 @@ class ShimmerBox extends StatelessWidget {
     );
   }
 }
-

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ErrorStateView extends StatelessWidget {
   const ErrorStateView({
@@ -49,9 +49,7 @@ class ErrorStateView extends StatelessWidget {
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
               label: Text(retryLabel),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(160, 46),
-              ),
+              style: FilledButton.styleFrom(minimumSize: const Size(160, 46)),
             ),
           ],
         ),
@@ -59,4 +57,3 @@ class ErrorStateView extends StatelessWidget {
     );
   }
 }
-

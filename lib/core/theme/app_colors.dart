@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppColors {
   const AppColors._();
@@ -8,4 +8,3 @@ class AppColors {
   static const Color discountBadge = Color(0xFFDC2626);
   static const Color success = Color(0xFF16A34A);
 }
-

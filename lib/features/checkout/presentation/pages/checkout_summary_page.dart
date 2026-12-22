@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,9 +15,7 @@ class CheckoutSummaryPage extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Checkout Summary'),
-      ),
+      appBar: AppBar(title: const Text('Checkout Summary')),
       body: BlocBuilder<CartCubit, CartState>(
         builder: (context, state) {
           return Column(
@@ -118,9 +116,9 @@ class CheckoutSummaryPage extends StatelessWidget {
                     onPressed: state.isEmpty
                         ? null
                         : () async {
-                            await context
-                                .read<CartCubit>()
-                                .clearCart(isOrderPlaced: true);
+                            await context.read<CartCubit>().clearCart(
+                              isOrderPlaced: true,
+                            );
                             if (context.mounted) {
                               context.goNamed(AppRoutes.orderSuccess.name);
                             }
@@ -141,10 +139,7 @@ class CheckoutSummaryPage extends StatelessWidget {
 }
 
 class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({
-    required this.label,
-    required this.value,
-  });
+  const _SummaryRow({required this.label, required this.value});
 
   final String label;
   final String value;

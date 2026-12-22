@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,11 +9,8 @@ import '../observability/app_logger.dart';
 
 @lazySingleton
 class ThemeCubit extends Cubit<ThemeMode> {
-  ThemeCubit(
-    this._prefs,
-    this._logger,
-    this._analytics,
-  ) : super(_loadInitialTheme(_prefs));
+  ThemeCubit(this._prefs, this._logger, this._analytics)
+    : super(_loadInitialTheme(_prefs));
 
   final SharedPreferences _prefs;
   final AppLogger _logger;
@@ -44,4 +41,3 @@ class ThemeCubit extends Cubit<ThemeMode> {
     }
   }
 }
-

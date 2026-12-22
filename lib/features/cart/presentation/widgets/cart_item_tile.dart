@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/shimmer_box.dart';
@@ -37,11 +37,8 @@ class CartItemTile extends StatelessWidget {
                 width: 82,
                 height: 82,
                 fit: BoxFit.cover,
-                placeholder: (_, _) => const ShimmerBox(
-                  width: 82,
-                  height: 82,
-                  borderRadius: 10,
-                ),
+                placeholder: (_, _) =>
+                    const ShimmerBox(width: 82, height: 82, borderRadius: 10),
                 errorWidget: (_, _, _) => SizedBox(
                   width: 82,
                   height: 82,
@@ -152,9 +149,9 @@ class _QuantityStepper extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Text(
               '$quantity',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
           ),
           IconButton(
