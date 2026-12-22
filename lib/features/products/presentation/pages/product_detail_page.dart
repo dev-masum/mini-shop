@@ -7,7 +7,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/currency_formatter.dart';
-import '../../../../core/widgets/error_state_view.dart';
+import '../../../../core/router/error_page.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../domain/entities/product.dart';
 import '../bloc/product_detail_cubit.dart';
@@ -57,7 +57,7 @@ class _ProductDetailView extends StatelessWidget {
             ProductDetailStatus.loading => const Center(
               child: CircularProgressIndicator.adaptive(),
             ),
-            ProductDetailStatus.failure => ErrorStateView(
+            ProductDetailStatus.failure => ErrorPage(
               isOffline: state.failure is NetworkFailure,
               message: state.failure?.message ?? 'Could not load product.',
               onRetry: () => context.read<ProductDetailCubit>().load(productId),

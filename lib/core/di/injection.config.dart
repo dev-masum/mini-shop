@@ -24,6 +24,8 @@ import '../../features/cart/domain/repositories/cart_repository.dart' as _i322;
 import '../../features/cart/domain/usecases/get_cart_items.dart' as _i400;
 import '../../features/cart/domain/usecases/save_cart_items.dart' as _i458;
 import '../../features/cart/presentation/cubit/cart_cubit.dart' as _i499;
+import '../../features/products/data/datasources/product_api_client.dart'
+    as _i347;
 import '../../features/products/data/datasources/product_remote_datasource.dart'
     as _i333;
 import '../../features/products/data/repositories/product_repository_impl.dart'
@@ -76,15 +78,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i926.AnalyticsTracker>(
       () => _i926.ConsoleAnalyticsTracker(gh<_i874.AppLogger>()),
     );
+    gh.lazySingleton<_i667.DioClient>(
+      () => _i667.DioClient(gh<_i874.AppLogger>()),
+    );
     gh.lazySingleton<_i322.CartRepository>(
       () => _i642.CartRepositoryImpl(
         gh<_i339.CartLocalDataSource>(),
-        gh<_i874.AppLogger>(),
-        gh<_i926.AnalyticsTracker>(),
-      ),
-    );
-    gh.lazySingleton<_i361.Dio>(
-      () => registerModule.dio(
         gh<_i874.AppLogger>(),
         gh<_i926.AnalyticsTracker>(),
       ),
@@ -108,8 +107,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i926.AnalyticsTracker>(),
       ),
     );
-    gh.lazySingleton<_i667.DioClient>(
-      () => _i667.DioClient(gh<_i361.Dio>(), gh<_i932.NetworkInfo>()),
+    gh.lazySingleton<_i361.Dio>(
+      () => registerModule.dio(
+        gh<_i932.NetworkInfo>(),
+        gh<_i874.AppLogger>(),
+        gh<_i926.AnalyticsTracker>(),
+      ),
     );
     gh.lazySingleton<_i400.GetCartItems>(
       () => _i400.GetCartItems(gh<_i322.CartRepository>()),
@@ -117,10 +120,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i458.SaveCartItems>(
       () => _i458.SaveCartItems(gh<_i322.CartRepository>()),
     );
+    gh.lazySingleton<_i347.ProductApiClient>(
+      () => registerModule.productApiClient(gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i333.ProductRemoteDataSource>(
       () => _i333.ProductRemoteDataSourceImpl(
+        gh<_i347.ProductApiClient>(),
         gh<_i667.DioClient>(),
-        gh<_i874.AppLogger>(),
       ),
     );
     gh.lazySingleton<_i499.CartCubit>(

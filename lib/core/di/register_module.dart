@@ -3,7 +3,10 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/products/data/datasources/product_api_client.dart';
 import '../constants/api_constants.dart';
+import '../network/connectivity_interceptor.dart';
+import '../network/network_info.dart';
 import '../observability/analytics_tracker.dart';
 import '../observability/app_dio_interceptor.dart';
 import '../observability/app_logger.dart';
@@ -19,7 +22,11 @@ abstract class RegisterModule {
   Connectivity get connectivity => Connectivity();
 
   @lazySingleton
-  Dio dio(AppLogger logger, AnalyticsTracker analytics) {
+  Dio dio(
+    NetworkInfo networkInfo,
+    AppLogger logger,
+    AnalyticsTracker analytics,
+  ) {
     final dio = Dio(
       BaseOptions(
         baseUrl: ApiConstants.baseUrl,
@@ -29,8 +36,13 @@ abstract class RegisterModule {
         headers: const {'Accept': 'application/json'},
       ),
     );
-    dio.interceptors.add(AppDioInterceptor(logger, analytics));
+    dio.interceptors.addAll([
+      ConnectivityInterceptor(networkInfo),
+      AppDioInterceptor(logger, analytics),
+    ]);
     return dio;
   }
-}
 
+  @lazySingleton
+  ProductApiClient productApiClient(Dio dio) => ProductApiClient(dio);
+}

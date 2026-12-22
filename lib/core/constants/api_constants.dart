@@ -5,8 +5,8 @@ class ApiConstants {
   static const String products = '/products';
   static const String searchProducts = '/products/search';
   static const String categories = '/products/categories';
-  static String productsByCategory(String slug) => '/products/category/$slug';
-  static String productDetail(int id) => '/products/$id';
+  static const String productsByCategory = '/products/category/{slug}';
+  static const String productDetail = '/products/{id}';
 
   static const int pageSize = 10;
   static const Duration searchDebounce = Duration(milliseconds: 400);
@@ -14,4 +14,3 @@ class ApiConstants {
   static const Duration receiveTimeout = Duration(seconds: 15);
   static const Duration sendTimeout = Duration(seconds: 15);
 }
-

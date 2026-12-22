@@ -25,6 +25,7 @@ dependencies:
   shimmer: ^4.0.0
 
   material_ui: any
+  retrofit: ^4.10.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -35,6 +36,7 @@ dev_dependencies:
   injectable_generator: ^3.1.4
   bloc_test: ^10.0.2
   mocktail: ^1.0.5
+  retrofit_generator: ^10.3.4
 
 flutter:
   uses-material-design: true

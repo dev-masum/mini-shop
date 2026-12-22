@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/cart/presentation/cubit/cart_cubit.dart';
@@ -9,7 +8,7 @@ import '../../features/products/domain/entities/product.dart';
 import '../../features/products/presentation/pages/product_detail_page.dart';
 import '../../features/products/presentation/pages/product_list_page.dart';
 import '../observability/app_route_observer.dart';
-import '../widgets/error_state_view.dart';
+import 'error_page.dart';
 import 'app_routes.dart';
 
 GoRouter createAppRouter({
@@ -32,13 +31,10 @@ GoRouter createAppRouter({
           final idParam = state.pathParameters['id'];
           final productId = int.tryParse(idParam ?? '');
           if (productId == null) {
-            return Scaffold(
-              appBar: AppBar(),
-              body: ErrorStateView(
-                message: 'Invalid product ID.',
-                onRetry: () => context.goNamed(AppRoutes.products.name),
-                retryLabel: 'Back to Shop',
-              ),
+            return ErrorPage(
+              message: 'Invalid product ID.',
+              onRetry: () => context.goNamed(AppRoutes.products.name),
+              retryLabel: 'Back to Shop',
             );
           }
           final extra = state.extra;
@@ -70,13 +66,10 @@ GoRouter createAppRouter({
         builder: (context, state) => const OrderSuccessPage(),
       ),
     ],
-    errorBuilder: (context, state) => Scaffold(
-      appBar: AppBar(title: const Text('Not Found')),
-      body: ErrorStateView(
-        message: 'We could not find that screen.',
-        onRetry: () => context.goNamed(AppRoutes.products.name),
-        retryLabel: 'Go Home',
-      ),
+    errorBuilder: (context, state) => ErrorPage(
+      message: 'We could not find that screen.',
+      onRetry: () => context.goNamed(AppRoutes.products.name),
+      retryLabel: 'Go Home',
     ),
   );
 }

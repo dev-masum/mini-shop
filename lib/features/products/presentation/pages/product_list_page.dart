@@ -8,7 +8,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/widgets/empty_state_view.dart';
-import '../../../../core/widgets/error_state_view.dart';
+import '../../../../core/router/error_page.dart';
 import '../bloc/product_list_bloc.dart';
 import '../bloc/product_list_event.dart';
 import '../bloc/product_list_state.dart';
@@ -158,7 +158,7 @@ class _ProductListViewState extends State<_ProductListView> {
                   return switch (state.status) {
                     ProductListStatus.initial ||
                     ProductListStatus.loading => const ProductGridShimmer(),
-                    ProductListStatus.failure => ErrorStateView(
+                    ProductListStatus.failure => ErrorPage(
                       isOffline: state.failure is NetworkFailure,
                       message:
                           state.failure?.message ?? 'Could not load products.',

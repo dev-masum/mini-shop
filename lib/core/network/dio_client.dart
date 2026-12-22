@@ -2,35 +2,42 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../error/exceptions.dart';
-import 'network_info.dart';
+import '../observability/app_logger.dart';
 
-/// Thin wrapper over the live DummyJSON [Dio] instance.
-/// Throws typed [AppException]s; never swallows errors silently.
+/// Centralized error-mapping helper for Retrofit/Dio API calls.
+/// Translates [DioException], [FormatException], and [TypeError] into typed
+/// Data-layer [AppException]s.
 @lazySingleton
 class DioClient {
-  const DioClient(this._dio, this._networkInfo);
+  const DioClient(this._logger);
 
-  final Dio _dio;
-  final NetworkInfo _networkInfo;
+  final AppLogger _logger;
+  static const _tag = 'NETWORK';
 
-  Future<Response<T>> get<T>(
-    String path, {
-    Map<String, dynamic>? queryParameters,
-    CancelToken? cancelToken,
-  }) async {
-    final connected = await _networkInfo.isConnected;
-    if (!connected) {
-      throw const NetworkException();
-    }
-
+  Future<T> guard<T>(
+    String operation,
+    Future<T> Function() call,
+  ) async {
     try {
-      return await _dio.get<T>(
-        path,
-        queryParameters: queryParameters,
-        cancelToken: cancelToken,
-      );
+      return await call();
     } on DioException catch (e) {
       throw mapDioException(e);
+    } on FormatException catch (e, st) {
+      _logger.error(
+        _tag,
+        'Failed to parse response for $operation',
+        error: e,
+        stackTrace: st,
+      );
+      throw const ServerException('Invalid response format from server.');
+    } on TypeError catch (e, st) {
+      _logger.error(
+        _tag,
+        'Type mismatch while parsing response for $operation',
+        error: e,
+        stackTrace: st,
+      );
+      throw const ServerException('Invalid response format from server.');
     }
   }
 
@@ -75,4 +82,3 @@ class DioClient {
     };
   }
 }
-
