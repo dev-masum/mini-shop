@@ -11,6 +11,7 @@ import '../../../../core/widgets/error_state_view.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../domain/entities/product.dart';
 import '../bloc/product_detail_cubit.dart';
+import '../bloc/product_detail_state.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/product_image_gallery.dart';
 

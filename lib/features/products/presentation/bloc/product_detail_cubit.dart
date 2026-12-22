@@ -1,24 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 
-import '../../../../core/error/failures.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/usecases/get_product_detail.dart';
-
-part 'product_detail_cubit.freezed.dart';
-
-enum ProductDetailStatus { loading, loaded, failure }
-
-@freezed
-abstract class ProductDetailState with _$ProductDetailState {
-  const factory ProductDetailState({
-    required ProductDetailStatus status,
-    Product? product,
-    Failure? failure,
-    @Default(false) bool isRefreshing,
-  }) = _ProductDetailState;
-}
+import 'product_detail_state.dart';
 
 @injectable
 class ProductDetailCubit extends Cubit<ProductDetailState> {

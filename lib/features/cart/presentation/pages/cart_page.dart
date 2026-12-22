@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../cubit/cart_cubit.dart';
+import '../cubit/cart_state.dart';
 import '../widgets/cart_item_tile.dart';
 import '../widgets/cart_total_bar.dart';
 

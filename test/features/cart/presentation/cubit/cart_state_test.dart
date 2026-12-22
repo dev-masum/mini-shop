@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mini_shop/core/constants/app_constants.dart';
 import 'package:mini_shop/features/cart/domain/entities/cart_item.dart';
-import 'package:mini_shop/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:mini_shop/features/cart/presentation/cubit/cart_state.dart';
 
 void main() {
   group('CartState totals', () {
