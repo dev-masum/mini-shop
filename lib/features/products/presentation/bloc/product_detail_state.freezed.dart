@@ -55,7 +55,7 @@ $Res call({
 });
 
 
-$ProductCopyWith<$Res>? get product;$FailureCopyWith<$Res>? get failure;
+$ProductCopyWith<$Res>? get product;
 
 }
 /// @nodoc
@@ -88,18 +88,6 @@ $ProductCopyWith<$Res>? get product {
 
   return $ProductCopyWith<$Res>(_self.product!, (value) {
     return _then(_self.copyWith(product: value));
-  });
-}/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get failure {
-    if (_self.failure == null) {
-    return null;
-  }
-
-  return $FailureCopyWith<$Res>(_self.failure!, (value) {
-    return _then(_self.copyWith(failure: value));
   });
 }
 }
@@ -283,7 +271,7 @@ $Res call({
 });
 
 
-@override $ProductCopyWith<$Res>? get product;@override $FailureCopyWith<$Res>? get failure;
+@override $ProductCopyWith<$Res>? get product;
 
 }
 /// @nodoc
@@ -317,18 +305,6 @@ $ProductCopyWith<$Res>? get product {
 
   return $ProductCopyWith<$Res>(_self.product!, (value) {
     return _then(_self.copyWith(product: value));
-  });
-}/// Create a copy of ProductDetailState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get failure {
-    if (_self.failure == null) {
-    return null;
-  }
-
-  return $FailureCopyWith<$Res>(_self.failure!, (value) {
-    return _then(_self.copyWith(failure: value));
   });
 }
 }

@@ -55,7 +55,7 @@ $Res call({
 });
 
 
-$FailureCopyWith<$Res>? get failure;$FailureCopyWith<$Res>? get loadMoreFailure;$FailureCopyWith<$Res>? get refreshFailure;
+
 
 }
 /// @nodoc
@@ -86,43 +86,7 @@ as Failure?,refreshErrorVersion: null == refreshErrorVersion ? _self.refreshErro
 as int,
   ));
 }
-/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get failure {
-    if (_self.failure == null) {
-    return null;
-  }
 
-  return $FailureCopyWith<$Res>(_self.failure!, (value) {
-    return _then(_self.copyWith(failure: value));
-  });
-}/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get loadMoreFailure {
-    if (_self.loadMoreFailure == null) {
-    return null;
-  }
-
-  return $FailureCopyWith<$Res>(_self.loadMoreFailure!, (value) {
-    return _then(_self.copyWith(loadMoreFailure: value));
-  });
-}/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get refreshFailure {
-    if (_self.refreshFailure == null) {
-    return null;
-  }
-
-  return $FailureCopyWith<$Res>(_self.refreshFailure!, (value) {
-    return _then(_self.copyWith(refreshFailure: value));
-  });
-}
 }
 
 
@@ -325,7 +289,7 @@ $Res call({
 });
 
 
-@override $FailureCopyWith<$Res>? get failure;@override $FailureCopyWith<$Res>? get loadMoreFailure;@override $FailureCopyWith<$Res>? get refreshFailure;
+
 
 }
 /// @nodoc
@@ -357,43 +321,7 @@ as int,
   ));
 }
 
-/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get failure {
-    if (_self.failure == null) {
-    return null;
-  }
 
-  return $FailureCopyWith<$Res>(_self.failure!, (value) {
-    return _then(_self.copyWith(failure: value));
-  });
-}/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get loadMoreFailure {
-    if (_self.loadMoreFailure == null) {
-    return null;
-  }
-
-  return $FailureCopyWith<$Res>(_self.loadMoreFailure!, (value) {
-    return _then(_self.copyWith(loadMoreFailure: value));
-  });
-}/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$FailureCopyWith<$Res>? get refreshFailure {
-    if (_self.refreshFailure == null) {
-    return null;
-  }
-
-  return $FailureCopyWith<$Res>(_self.refreshFailure!, (value) {
-    return _then(_self.copyWith(refreshFailure: value));
-  });
-}
 }
 
 // dart format on
