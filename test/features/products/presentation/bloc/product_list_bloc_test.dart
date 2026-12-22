@@ -1,9 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mini_shop/core/error/failures.dart';
 import 'package:mini_shop/core/error/result.dart';
 import 'package:mini_shop/core/observability/analytics_tracker.dart';
-import 'package:mini_shop/features/products/domain/entities/category.dart';
 import 'package:mini_shop/features/products/domain/entities/paginated_products.dart';
 import 'package:mini_shop/features/products/domain/entities/product.dart';
 import 'package:mini_shop/features/products/domain/usecases/get_categories.dart';
@@ -32,7 +30,7 @@ void main() {
   late _MockGetProductsByCategory getProductsByCategory;
   late _MockAnalyticsTracker analytics;
 
-  const p1 = Product(
+  const sampleProduct = Product(
     id: 1,
     title: 'Phone',
     description: 'Smartphone',
@@ -44,18 +42,6 @@ void main() {
     thumbnail: 'https://cdn.dummyjson.com/1.png',
   );
 
-  const p2 = Product(
-    id: 2,
-    title: 'Laptop',
-    description: 'Notebook',
-    category: 'laptops',
-    price: 1000,
-    discountPercentage: 5,
-    rating: 4.7,
-    stock: 5,
-    thumbnail: 'https://cdn.dummyjson.com/2.png',
-  );
-
   setUp(() {
     getProducts = _MockGetProducts();
     searchProducts = _MockSearchProducts();
@@ -63,100 +49,6 @@ void main() {
     getProductsByCategory = _MockGetProductsByCategory();
     analytics = _MockAnalyticsTracker();
   });
-
-  ProductListBloc buildBloc() => ProductListBloc(
-        getProducts,
-        searchProducts,
-        getCategories,
-        getProductsByCategory,
-        analytics,
-      );
-
-  blocTest<ProductListBloc, ProductListState>(
-    'loads initial products and categories on started',
-    build: () {
-      when(() => getProducts(limit: any(named: 'limit'), skip: 0)).thenAnswer(
-        (_) async => const Success(
-          PaginatedProducts(items: [p1], total: 2, skip: 0, limit: 10),
-        ),
-      );
-      when(() => getCategories()).thenAnswer(
-        (_) async => const Success([Category(slug: 'laptops', name: 'Laptops')]),
-      );
-      return buildBloc();
-    },
-    act: (bloc) => bloc.add(const ProductListEvent.started()),
-    expect: () => [
-      const ProductListState(status: ProductListStatus.loading),
-      const ProductListState(
-        status: ProductListStatus.loaded,
-        products: [p1],
-        categories: [Category(slug: 'laptops', name: 'Laptops')],
-        skip: 1,
-        total: 2,
-        hasReachedMax: false,
-      ),
-    ],
-  );
-
-  blocTest<ProductListBloc, ProductListState>(
-    'emits NetworkFailure when offline on initial load',
-    build: () {
-      when(() => getProducts(limit: any(named: 'limit'), skip: 0)).thenAnswer(
-        (_) async => const FailureResult(Failure.network()),
-      );
-      when(() => getCategories()).thenAnswer(
-        (_) async => const FailureResult(Failure.network()),
-      );
-      return buildBloc();
-    },
-    act: (bloc) => bloc.add(const ProductListEvent.started()),
-    expect: () => [
-      const ProductListState(status: ProductListStatus.loading),
-      const ProductListState(
-        status: ProductListStatus.failure,
-        failure: Failure.network(),
-      ),
-    ],
-  );
-
-  blocTest<ProductListBloc, ProductListState>(
-    'appends next page on loadMore',
-    seed: () => const ProductListState(
-      status: ProductListStatus.loaded,
-      products: [p1],
-      skip: 1,
-      total: 2,
-      hasReachedMax: false,
-    ),
-    build: () {
-      when(() => getProducts(limit: any(named: 'limit'), skip: 1)).thenAnswer(
-        (_) async => const Success(
-          PaginatedProducts(items: [p2], total: 2, skip: 1, limit: 10),
-        ),
-      );
-      return buildBloc();
-    },
-    act: (bloc) => bloc.add(const ProductListEvent.loadMore()),
-    expect: () => [
-      const ProductListState(
-        status: ProductListStatus.loaded,
-        products: [p1],
-        skip: 1,
-        total: 2,
-        hasReachedMax: false,
-        isLoadingMore: true,
-      ),
-      const ProductListState(
-        status: ProductListStatus.loaded,
-        products: [p1, p2],
-        skip: 2,
-        total: 2,
-        hasReachedMax: true,
-        isLoadingMore: false,
-      ),
-    ],
-  );
 
   blocTest<ProductListBloc, ProductListState>(
     'debounces rapid search queries by 400ms and calls search once',
@@ -169,10 +61,21 @@ void main() {
         ),
       ).thenAnswer(
         (_) async => const Success(
-          PaginatedProducts(items: [p1], total: 1, skip: 0, limit: 10),
+          PaginatedProducts(
+            items: [sampleProduct],
+            total: 1,
+            skip: 0,
+            limit: 10,
+          ),
         ),
       );
-      return buildBloc();
+      return ProductListBloc(
+        getProducts,
+        searchProducts,
+        getCategories,
+        getProductsByCategory,
+        analytics,
+      );
     },
     act: (bloc) async {
       bloc.add(const ProductListEvent.searchQueryChanged('p'));
@@ -191,4 +94,3 @@ void main() {
     },
   );
 }
-

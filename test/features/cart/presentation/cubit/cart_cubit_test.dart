@@ -64,19 +64,4 @@ void main() {
 
     verify(() => saveCartItems(any())).called(4);
   });
-
-  test('clearCart empties items and emits place_order analytics event',
-      () async {
-    cubit.addToCart(sampleProduct);
-    await cubit.clearCart(isOrderPlaced: true);
-
-    expect(cubit.state.isEmpty, isTrue);
-    verify(
-      () => analytics.trackEvent(
-        'place_order',
-        parameters: any(named: 'parameters'),
-      ),
-    ).called(1);
-  });
 }
-

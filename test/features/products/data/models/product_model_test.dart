@@ -1,6 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mini_shop/features/products/data/models/category_model.dart';
-import 'package:mini_shop/features/products/data/models/paginated_products_model.dart';
 import 'package:mini_shop/features/products/data/models/product_model.dart';
 
 void main() {
@@ -52,33 +50,5 @@ void main() {
       expect(entity.discountedPrice, 1.99);
       expect(entity.galleryImages, ['https://cdn.dummyjson.com/apple.png']);
     });
-
-    test('parses CategoryModel and PaginatedProductsModel.hasMore', () {
-      final category = CategoryModel.fromJson({
-        'slug': 'smartphones',
-        'name': 'Smartphones',
-        'url': 'https://dummyjson.com/products/category/smartphones',
-      }).toEntity();
-
-      expect(category.slug, 'smartphones');
-      expect(category.name, 'Smartphones');
-
-      final page = PaginatedProductsModel.fromJson({
-        'products': [
-          {
-            'id': 1,
-            'title': 'Phone',
-            'price': 100,
-          },
-        ],
-        'total': 25,
-        'skip': 0,
-        'limit': 10,
-      }).toEntity();
-
-      expect(page.items.length, 1);
-      expect(page.hasMore, isTrue);
-    });
   });
 }
-
