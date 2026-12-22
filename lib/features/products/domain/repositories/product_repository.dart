@@ -25,3 +25,4 @@ abstract interface class ProductRepository {
 
   Future<Result<Product>> getProductDetail(int id);
 }
+

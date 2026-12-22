@@ -30,3 +30,4 @@ final class FailureResult<T> extends Result<T> {
 
   final Failure failure;
 }
+

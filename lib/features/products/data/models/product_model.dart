@@ -40,3 +40,4 @@ abstract class ProductModel with _$ProductModel {
         images: images,
       );
 }
+

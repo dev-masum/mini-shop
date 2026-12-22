@@ -13,3 +13,4 @@ final sl = GetIt.instance;
 Future<void> configureDependencies() async {
   await sl.init();
 }
+

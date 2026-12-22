@@ -23,3 +23,4 @@ sealed class Failure with _$Failure {
     @Default('Something went wrong. Please try again.') String message,
   }) = UnexpectedFailure;
 }
+

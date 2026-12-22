@@ -19,3 +19,4 @@ abstract class CartItem with _$CartItem {
   double get lineTotal => unitPrice * quantity;
   bool get canIncrement => quantity < stock;
 }
+

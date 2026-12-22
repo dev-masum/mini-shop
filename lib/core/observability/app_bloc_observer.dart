@@ -70,3 +70,4 @@ class AppBlocObserver extends BlocObserver {
     super.onClose(bloc);
   }
 }
+

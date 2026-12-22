@@ -9,3 +9,4 @@ abstract class Category with _$Category {
     required String name,
   }) = _Category;
 }
+

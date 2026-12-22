@@ -40,3 +40,4 @@ class ProductSearchBar extends StatelessWidget {
     );
   }
 }
+

@@ -20,3 +20,4 @@ abstract class CategoryModel with _$CategoryModel {
 
   Category toEntity() => Category(slug: slug, name: name);
 }
+

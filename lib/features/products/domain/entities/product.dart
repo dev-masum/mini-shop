@@ -32,3 +32,4 @@ abstract class Product with _$Product {
   List<String> get galleryImages =>
       images.isNotEmpty ? images : <String>[thumbnail];
 }
+

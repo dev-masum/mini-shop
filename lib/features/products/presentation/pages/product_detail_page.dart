@@ -304,3 +304,4 @@ class _ProductDetailView extends StatelessWidget {
     );
   }
 }
+

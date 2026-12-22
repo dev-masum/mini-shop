@@ -26,3 +26,4 @@ abstract class ProductListState with _$ProductListState {
     @Default(0) int refreshErrorVersion,
   }) = _ProductListState;
 }
+

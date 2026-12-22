@@ -12,3 +12,4 @@ class GetCategories {
 
   Future<Result<List<Category>>> call() => _repository.getCategories();
 }
+

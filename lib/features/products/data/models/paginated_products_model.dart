@@ -27,3 +27,4 @@ abstract class PaginatedProductsModel with _$PaginatedProductsModel {
         limit: limit,
       );
 }
+

@@ -283,3 +283,4 @@ class _PaginationFooter extends StatelessWidget {
     return const SizedBox(height: 24);
   }
 }
+

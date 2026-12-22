@@ -6,3 +6,4 @@ class AppConstants {
   static const String themeStorageKey = 'mini_shop_theme_mode_v1';
   static const double paginationScrollThresholdPx = 300.0;
 }
+

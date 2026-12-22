@@ -12,3 +12,4 @@ class GetProductDetail {
 
   Future<Result<Product>> call(int id) => _repository.getProductDetail(id);
 }
+

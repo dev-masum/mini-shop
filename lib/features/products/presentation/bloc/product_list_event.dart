@@ -13,3 +13,4 @@ sealed class ProductListEvent with _$ProductListEvent {
       ProductListCategorySelected;
   const factory ProductListEvent.retried() = ProductListRetried;
 }
+

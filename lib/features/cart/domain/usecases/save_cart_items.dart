@@ -13,3 +13,4 @@ class SaveCartItems {
   Future<Result<void>> call(List<CartItem> items) =>
       _repository.saveCartItems(items);
 }
+

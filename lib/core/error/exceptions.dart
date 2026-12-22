@@ -32,3 +32,4 @@ final class CacheException extends AppException {
     super.message = 'Unable to read or save local data.',
   ]);
 }
+

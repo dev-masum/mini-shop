@@ -102,3 +102,4 @@ class ConsoleAppLogger implements AppLogger {
         stackTrace: stackTrace,
       );
 }
+

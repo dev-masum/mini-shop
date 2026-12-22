@@ -19,3 +19,4 @@ abstract class PaginatedProducts with _$PaginatedProducts {
 
   bool get hasMore => (skip + items.length) < total;
 }
+

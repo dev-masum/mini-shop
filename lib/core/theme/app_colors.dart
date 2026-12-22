@@ -8,3 +8,4 @@ class AppColors {
   static const Color discountBadge = Color(0xFFDC2626);
   static const Color success = Color(0xFF16A34A);
 }
+

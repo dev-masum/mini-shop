@@ -17,3 +17,4 @@ class NetworkInfoImpl implements NetworkInfo {
     return results.any((result) => result != ConnectivityResult.none);
   }
 }
+

@@ -42,3 +42,4 @@ abstract class CartItemModel with _$CartItemModel {
         quantity: quantity,
       );
 }
+

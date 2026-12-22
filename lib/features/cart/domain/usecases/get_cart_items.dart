@@ -12,3 +12,4 @@ class GetCartItems {
 
   Future<Result<List<CartItem>>> call() => _repository.getCartItems();
 }
+

@@ -59,3 +59,4 @@ class ErrorStateView extends StatelessWidget {
     );
   }
 }
+

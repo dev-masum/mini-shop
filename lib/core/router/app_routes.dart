@@ -12,3 +12,4 @@ enum AppRoutes {
 
   final String path;
 }
+

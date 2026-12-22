@@ -62,3 +62,4 @@ class AppRouteObserver extends NavigatorObserver {
     return 'unnamed';
   }
 }
+

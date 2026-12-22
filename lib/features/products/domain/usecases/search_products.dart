@@ -19,3 +19,4 @@ class SearchProducts {
     return _repository.searchProducts(query: query, limit: limit, skip: skip);
   }
 }
+

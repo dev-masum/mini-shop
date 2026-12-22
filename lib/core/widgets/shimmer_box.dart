@@ -36,3 +36,4 @@ class ShimmerBox extends StatelessWidget {
     );
   }
 }
+

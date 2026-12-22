@@ -18,3 +18,4 @@ class GetProducts {
     return _repository.getProducts(limit: limit, skip: skip);
   }
 }
+
