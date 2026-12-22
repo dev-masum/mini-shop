@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/currency_formatter.dart';
+import '../../../../core/extensions/double_extension.dart';
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/widgets/shimmer_box.dart';
 import '../../domain/entities/product.dart';
 
@@ -14,8 +14,10 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final textTheme = context.textTheme;
+    final colorScheme = context.colorScheme;
+    final colors = context.appColors;
+    final sizes = context.appSizes;
 
     return Card(
       child: InkWell(
@@ -44,21 +46,21 @@ class ProductCard extends StatelessWidget {
                   ),
                   if (product.hasDiscount)
                     Positioned(
-                      top: 8,
-                      left: 8,
+                      top: sizes.sm,
+                      left: sizes.sm,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 6,
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.discountBadge,
-                          borderRadius: BorderRadius.circular(6),
+                          color: colors.discountBadge,
+                          borderRadius: BorderRadius.circular(sizes.radiusSm),
                         ),
                         child: Text(
                           '-${product.discountPercentage.round()}%',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: Colors.white,
+                          style: textTheme.labelSmall?.copyWith(
+                            color: colors.onDiscountBadge,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -77,7 +79,7 @@ class ProductCard extends StatelessWidget {
                     product.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
+                    style: textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                       height: 1.2,
                     ),
@@ -87,24 +89,24 @@ class ProductCard extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          CurrencyFormatter.format(product.discountedPrice),
+                          product.discountedPrice.toCurrency,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(
+                          style: textTheme.titleSmall?.copyWith(
                             color: colorScheme.primary,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
                       const SizedBox(width: 6),
-                      const Icon(
+                      Icon(
                         Icons.star_rounded,
                         size: 16,
-                        color: AppColors.ratingStar,
+                        color: colors.ratingStar,
                       ),
                       const SizedBox(width: 2),
                       Text(
-                        product.rating.toStringAsFixed(1),
-                        style: theme.textTheme.labelSmall?.copyWith(
+                        product.rating.toRating,
+                        style: textTheme.labelSmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                           fontWeight: FontWeight.w600,
                         ),

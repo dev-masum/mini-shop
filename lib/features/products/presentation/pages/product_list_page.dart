@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/router/app_routes.dart';
+import '../../../../core/extensions/snackbar_context_extension.dart';
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../../../../core/router/error_page.dart';
@@ -60,8 +61,7 @@ class _ProductListViewState extends State<_ProductListView> {
   void _onScroll() {
     if (!_scrollController.hasClients) return;
     final position = _scrollController.position;
-    if (position.pixels >=
-        position.maxScrollExtent - AppConstants.paginationScrollThresholdPx) {
+    if (position.pixels >= position.maxScrollExtent - 300.0) {
       context.read<ProductListBloc>().add(const ProductListEvent.loadMore());
     }
   }
@@ -98,20 +98,13 @@ class _ProductListViewState extends State<_ProductListView> {
             prev.refreshErrorVersion != curr.refreshErrorVersion &&
             curr.refreshFailure != null,
         listener: (context, state) {
-          final message = state.refreshFailure!.message;
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(message),
-                action: SnackBarAction(
-                  label: 'Retry',
-                  onPressed: () => context.read<ProductListBloc>().add(
-                    const ProductListEvent.refreshed(),
-                  ),
+          context.showSnackBar(
+            state.refreshFailure!.message,
+            actionLabel: 'Retry',
+            onAction: () => context.read<ProductListBloc>().add(
+                  const ProductListEvent.refreshed(),
                 ),
-              ),
-            );
+          );
         },
         child: Column(
           children: [
@@ -200,11 +193,12 @@ class _ProductListViewState extends State<_ProductListView> {
                             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
                             sliver: SliverGrid(
                               gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                  SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 2,
-                                    crossAxisSpacing: 12,
-                                    mainAxisSpacing: 12,
-                                    mainAxisExtent: 256,
+                                    crossAxisSpacing: context.appSizes.md,
+                                    mainAxisSpacing: context.appSizes.md,
+                                    mainAxisExtent:
+                                        context.appSizes.gridMainAxisExtent,
                                   ),
                               delegate: SliverChildBuilderDelegate((
                                 context,
@@ -263,8 +257,8 @@ class _PaginationFooter extends StatelessWidget {
             Text(
               state.loadMoreFailure!.message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.error,
+              style: context.textTheme.bodySmall?.copyWith(
+                color: context.colorScheme.error,
               ),
             ),
             const SizedBox(height: 8),

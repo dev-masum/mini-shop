@@ -43,7 +43,7 @@ import '../../features/products/presentation/bloc/product_detail_cubit.dart'
     as _i943;
 import '../../features/products/presentation/bloc/product_list_bloc.dart'
     as _i848;
-import '../network/dio_client.dart' as _i667;
+import '../network/api_error_handler.dart' as _i246;
 import '../network/network_info.dart' as _i932;
 import '../observability/analytics_tracker.dart' as _i926;
 import '../observability/app_bloc_observer.dart' as _i948;
@@ -78,8 +78,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i926.AnalyticsTracker>(
       () => _i926.ConsoleAnalyticsTracker(gh<_i874.AppLogger>()),
     );
-    gh.lazySingleton<_i667.DioClient>(
-      () => _i667.DioClient(gh<_i874.AppLogger>()),
+    gh.lazySingleton<_i246.ApiErrorHandler>(
+      () => _i246.ApiErrorHandler(gh<_i874.AppLogger>()),
     );
     gh.lazySingleton<_i322.CartRepository>(
       () => _i642.CartRepositoryImpl(
@@ -126,7 +126,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i333.ProductRemoteDataSource>(
       () => _i333.ProductRemoteDataSourceImpl(
         gh<_i347.ProductApiClient>(),
-        gh<_i667.DioClient>(),
+        gh<_i246.ApiErrorHandler>(),
       ),
     );
     gh.lazySingleton<_i499.CartCubit>(

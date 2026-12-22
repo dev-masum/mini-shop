@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/widgets/shimmer_box.dart';
 
 class ProductGridShimmer extends StatelessWidget {
@@ -9,14 +10,15 @@ class ProductGridShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sizes = context.appSizes;
     return GridView.builder(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(sizes.lg, sizes.sm, sizes.lg, sizes.xl),
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        mainAxisExtent: 256,
+        crossAxisSpacing: sizes.md,
+        mainAxisSpacing: sizes.md,
+        mainAxisExtent: sizes.gridMainAxisExtent,
       ),
       itemCount: itemCount,
       itemBuilder: (_, _) => const Card(

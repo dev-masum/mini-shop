@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 
-import '../../../../core/network/dio_client.dart';
+import '../../../../core/network/api_error_handler.dart';
 import '../models/category_model.dart';
 import '../models/paginated_products_model.dart';
 import '../models/product_model.dart';
@@ -31,17 +31,17 @@ abstract interface class ProductRemoteDataSource {
 
 @LazySingleton(as: ProductRemoteDataSource)
 class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
-  const ProductRemoteDataSourceImpl(this._apiClient, this._dioClient);
+  const ProductRemoteDataSourceImpl(this._apiClient, this._errorHandler);
 
   final ProductApiClient _apiClient;
-  final DioClient _dioClient;
+  final ApiErrorHandler _errorHandler;
 
   @override
   Future<PaginatedProductsModel> getProducts({
     required int limit,
     required int skip,
   }) =>
-      _dioClient.guard(
+      _errorHandler.guard(
         'getProducts',
         () => _apiClient.getProducts(limit: limit, skip: skip),
       );
@@ -52,7 +52,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required int limit,
     required int skip,
   }) =>
-      _dioClient.guard(
+      _errorHandler.guard(
         'searchProducts',
         () => _apiClient.searchProducts(
           query: query,
@@ -62,7 +62,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       );
 
   @override
-  Future<List<CategoryModel>> getCategories() => _dioClient.guard(
+  Future<List<CategoryModel>> getCategories() => _errorHandler.guard(
         'getCategories',
         _apiClient.getCategories,
       );
@@ -73,7 +73,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
     required int limit,
     required int skip,
   }) =>
-      _dioClient.guard(
+      _errorHandler.guard(
         'getProductsByCategory',
         () => _apiClient.getProductsByCategory(
           slug: slug,
@@ -83,7 +83,7 @@ class ProductRemoteDataSourceImpl implements ProductRemoteDataSource {
       );
 
   @override
-  Future<ProductModel> getProductDetail(int id) => _dioClient.guard(
+  Future<ProductModel> getProductDetail(int id) => _errorHandler.guard(
         'getProductDetail',
         () => _apiClient.getProductDetail(id),
       );

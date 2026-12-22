@@ -5,8 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/router/app_routes.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/currency_formatter.dart';
+import '../../../../core/extensions/double_extension.dart';
+import '../../../../core/extensions/snackbar_context_extension.dart';
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/router/error_page.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../domain/entities/product.dart';
@@ -43,8 +44,10 @@ class _ProductDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final textTheme = context.textTheme;
+    final colorScheme = context.colorScheme;
+    final colors = context.appColors;
+    final sizes = context.appSizes;
 
     return Scaffold(
       appBar: AppBar(
@@ -87,7 +90,7 @@ class _ProductDetailView extends StatelessWidget {
                                       product.brand!.isNotEmpty)
                                     Text(
                                       product.brand!.toUpperCase(),
-                                      style: theme.textTheme.labelMedium
+                                      style: textTheme.labelMedium
                                           ?.copyWith(
                                             color: colorScheme.primary,
                                             fontWeight: FontWeight.w700,
@@ -97,7 +100,7 @@ class _ProductDetailView extends StatelessWidget {
                                   const SizedBox(height: 6),
                                   Text(
                                     product.title,
-                                    style: theme.textTheme.headlineSmall
+                                    style: textTheme.headlineSmall
                                         ?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   const SizedBox(height: 10),
@@ -110,15 +113,15 @@ class _ProductDetailView extends StatelessWidget {
                                       Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(
+                                          Icon(
                                             Icons.star_rounded,
                                             size: 20,
-                                            color: AppColors.ratingStar,
+                                            color: colors.ratingStar,
                                           ),
                                           const SizedBox(width: 4),
                                           Text(
-                                            product.rating.toStringAsFixed(1),
-                                            style: theme.textTheme.bodyMedium
+                                            product.rating.toRating,
+                                            style: textTheme.bodyMedium
                                                 ?.copyWith(
                                                   fontWeight: FontWeight.w600,
                                                 ),
@@ -132,22 +135,20 @@ class _ProductDetailView extends StatelessWidget {
                                         ),
                                         decoration: BoxDecoration(
                                           color: product.isInStock
-                                              ? AppColors.success.withValues(
-                                                  alpha: 0.14,
-                                                )
+                                              ? colors.successContainer
                                               : colorScheme.errorContainer,
                                           borderRadius: BorderRadius.circular(
-                                            20,
+                                            sizes.radiusPill,
                                           ),
                                         ),
                                         child: Text(
                                           product.isInStock
                                               ? 'In Stock (${product.stock})'
                                               : 'Out of Stock',
-                                          style: theme.textTheme.labelMedium
+                                          style: textTheme.labelMedium
                                               ?.copyWith(
                                                 color: product.isInStock
-                                                    ? AppColors.success
+                                                    ? colors.success
                                                     : colorScheme
                                                           .onErrorContainer,
                                                 fontWeight: FontWeight.w600,
@@ -161,10 +162,8 @@ class _ProductDetailView extends StatelessWidget {
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
                                       Text(
-                                        CurrencyFormatter.format(
-                                          product.discountedPrice,
-                                        ),
-                                        style: theme.textTheme.headlineMedium
+                                        product.discountedPrice.toCurrency,
+                                        style: textTheme.headlineMedium
                                             ?.copyWith(
                                               color: colorScheme.primary,
                                               fontWeight: FontWeight.w800,
@@ -177,10 +176,8 @@ class _ProductDetailView extends StatelessWidget {
                                             bottom: 4,
                                           ),
                                           child: Text(
-                                            CurrencyFormatter.format(
-                                              product.price,
-                                            ),
-                                            style: theme.textTheme.titleMedium
+                                            product.price.toCurrency,
+                                            style: textTheme.titleMedium
                                                 ?.copyWith(
                                                   color: colorScheme.outline,
                                                   decoration: TextDecoration
@@ -199,15 +196,18 @@ class _ProductDetailView extends StatelessWidget {
                                               vertical: 3,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: AppColors.discountBadge,
+                                              color: colors.discountBadge,
                                               borderRadius:
-                                                  BorderRadius.circular(6),
+                                                  BorderRadius.circular(
+                                                    sizes.radiusSm,
+                                                  ),
                                             ),
                                             child: Text(
                                               '-${product.discountPercentage.round()}%',
-                                              style: theme.textTheme.labelSmall
+                                              style: textTheme.labelSmall
                                                   ?.copyWith(
-                                                    color: Colors.white,
+                                                    color:
+                                                        colors.onDiscountBadge,
                                                     fontWeight: FontWeight.w700,
                                                   ),
                                             ),
@@ -219,13 +219,13 @@ class _ProductDetailView extends StatelessWidget {
                                   const SizedBox(height: 20),
                                   Text(
                                     'Description',
-                                    style: theme.textTheme.titleMedium
+                                    style: textTheme.titleMedium
                                         ?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   const SizedBox(height: 8),
                                   Text(
                                     product.description,
-                                    style: theme.textTheme.bodyLarge?.copyWith(
+                                    style: textTheme.bodyLarge?.copyWith(
                                       color: colorScheme.onSurfaceVariant,
                                       height: 1.5,
                                     ),
@@ -258,26 +258,17 @@ class _ProductDetailView extends StatelessWidget {
                                   final added = context
                                       .read<CartCubit>()
                                       .addToCart(product);
-                                  ScaffoldMessenger.of(context)
-                                    ..hideCurrentSnackBar()
-                                    ..showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          added
-                                              ? '${product.title} added to cart'
-                                              : 'Maximum available stock reached',
-                                        ),
-                                        action: added
-                                            ? SnackBarAction(
-                                                label: 'View Cart',
-                                                onPressed: () =>
-                                                    context.pushNamed(
-                                                      AppRoutes.cart.name,
-                                                    ),
-                                              )
-                                            : null,
-                                      ),
-                                    );
+                                  context.showSnackBar(
+                                    added
+                                        ? '${product.title} added to cart'
+                                        : 'Maximum available stock reached',
+                                    actionLabel: added ? 'View Cart' : null,
+                                    onAction: added
+                                        ? () => context.pushNamed(
+                                              AppRoutes.cart.name,
+                                            )
+                                        : null,
+                                  );
                                 }
                               : null,
                           icon: const Icon(Icons.add_shopping_cart_rounded),

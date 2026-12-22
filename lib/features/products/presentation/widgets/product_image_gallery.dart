@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/widgets/shimmer_box.dart';
 
 class ProductImageGallery extends StatefulWidget {
@@ -29,13 +30,13 @@ class _ProductImageGalleryState extends State<ProductImageGallery> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = context.colorScheme;
     final images = widget.images;
 
     return Stack(
       children: [
         SizedBox(
-          height: 320,
+          height: context.appSizes.galleryHeight,
           width: double.infinity,
           child: PageView.builder(
             controller: _controller,

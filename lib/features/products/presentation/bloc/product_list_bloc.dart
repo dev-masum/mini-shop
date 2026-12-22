@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:stream_transform/stream_transform.dart';
 
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/error/result.dart';
 import '../../../../core/observability/analytics_tracker.dart';
 import '../../domain/entities/category.dart';
@@ -35,7 +34,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     on<ProductListRefreshed>(_onRefreshed);
     on<ProductListSearchQueryChanged>(
       _onSearchQueryChanged,
-      transformer: _debounceRestartable(ApiConstants.searchDebounce),
+      transformer: _debounceRestartable(const Duration(milliseconds: 400)),
     );
     on<ProductListCategorySelected>(_onCategorySelected, transformer: restartable());
     on<ProductListRetried>(_onRetried);
@@ -54,7 +53,7 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     emit(state.copyWith(status: ProductListStatus.loading, failure: null));
 
     final results = await Future.wait([
-      _getProducts(limit: ApiConstants.pageSize, skip: 0),
+      _getProducts(limit: 10, skip: 0),
       _getCategories(),
     ]);
 
@@ -351,17 +350,17 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     if (query.isNotEmpty) {
       return _searchProducts(
         query: query,
-        limit: ApiConstants.pageSize,
+        limit: 10,
         skip: skip,
       );
     }
     if (categorySlug != null) {
       return _getProductsByCategory(
         slug: categorySlug,
-        limit: ApiConstants.pageSize,
+        limit: 10,
         skip: skip,
       );
     }
-    return _getProducts(limit: ApiConstants.pageSize, skip: skip);
+    return _getProducts(limit: 10, skip: skip);
   }
 }

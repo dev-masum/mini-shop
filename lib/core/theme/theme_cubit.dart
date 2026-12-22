@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../constants/app_constants.dart';
 import '../observability/analytics_tracker.dart';
 import '../observability/app_logger.dart';
 
@@ -16,8 +15,10 @@ class ThemeCubit extends Cubit<ThemeMode> {
   final AppLogger _logger;
   final AnalyticsTracker _analytics;
 
+  static const _storageKey = 'mini_shop_theme_mode_v1';
+
   static ThemeMode _loadInitialTheme(SharedPreferences prefs) {
-    final stored = prefs.getString(AppConstants.themeStorageKey);
+    final stored = prefs.getString(_storageKey);
     return switch (stored) {
       'dark' => ThemeMode.dark,
       'light' => ThemeMode.light,
@@ -29,7 +30,7 @@ class ThemeCubit extends Cubit<ThemeMode> {
     final next = state == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
     emit(next);
     try {
-      await _prefs.setString(AppConstants.themeStorageKey, next.name);
+      await _prefs.setString(_storageKey, next.name);
       _analytics.trackEvent('theme_changed', parameters: {'mode': next.name});
     } catch (e, st) {
       _logger.warning(

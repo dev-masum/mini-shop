@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/utils/currency_formatter.dart';
+import '../../../../core/extensions/double_extension.dart';
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/widgets/shimmer_box.dart';
 import '../../domain/entities/cart_item.dart';
 
@@ -21,8 +22,9 @@ class CartItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final textTheme = context.textTheme;
+    final colorScheme = context.colorScheme;
+    final sizes = context.appSizes;
 
     return Card(
       child: Padding(
@@ -34,14 +36,17 @@ class CartItemTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               child: CachedNetworkImage(
                 imageUrl: item.thumbnail,
-                width: 82,
-                height: 82,
+                width: sizes.cartThumbnail,
+                height: sizes.cartThumbnail,
                 fit: BoxFit.cover,
-                placeholder: (_, _) =>
-                    const ShimmerBox(width: 82, height: 82, borderRadius: 10),
+                placeholder: (_, _) => ShimmerBox(
+                  width: sizes.cartThumbnail,
+                  height: sizes.cartThumbnail,
+                  borderRadius: 10,
+                ),
                 errorWidget: (_, _, _) => SizedBox(
-                  width: 82,
-                  height: 82,
+                  width: sizes.cartThumbnail,
+                  height: sizes.cartThumbnail,
                   child: ColoredBox(
                     color: colorScheme.surfaceContainerHighest,
                     child: Icon(
@@ -65,7 +70,7 @@ class CartItemTile extends StatelessWidget {
                           item.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleSmall?.copyWith(
+                          style: textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -80,8 +85,8 @@ class CartItemTile extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    '${CurrencyFormatter.format(item.unitPrice)} each',
-                    style: theme.textTheme.bodySmall?.copyWith(
+                    '${item.unitPrice.toCurrency} each',
+                    style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -96,8 +101,8 @@ class CartItemTile extends StatelessWidget {
                       ),
                       const Spacer(),
                       Text(
-                        CurrencyFormatter.format(item.lineTotal),
-                        style: theme.textTheme.titleSmall?.copyWith(
+                        item.lineTotal.toCurrency,
+                        style: textTheme.titleSmall?.copyWith(
                           color: colorScheme.primary,
                           fontWeight: FontWeight.w700,
                         ),
@@ -129,7 +134,7 @@ class _QuantityStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colorScheme = context.colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border.all(color: colorScheme.outlineVariant),

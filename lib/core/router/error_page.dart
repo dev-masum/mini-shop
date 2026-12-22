@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../extensions/theme_context_extension.dart';
+
 class ErrorPage extends StatelessWidget {
   const ErrorPage({
     super.key,
@@ -16,7 +18,8 @@ class ErrorPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final textTheme = context.textTheme;
+    final colorScheme = context.colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Not Found')),
       body: Center(
@@ -30,12 +33,12 @@ class ErrorPage extends StatelessWidget {
                     ? Icons.wifi_off_rounded
                     : Icons.error_outline_rounded,
                 size: 64,
-                color: theme.colorScheme.outline,
+                color: colorScheme.outline,
               ),
               const SizedBox(height: 16),
               Text(
                 isOffline ? 'No Internet Connection' : 'Something Went Wrong',
-                style: theme.textTheme.titleMedium?.copyWith(
+                style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
                 textAlign: TextAlign.center,
@@ -43,8 +46,8 @@ class ErrorPage extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 message,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
                 ),
                 textAlign: TextAlign.center,
               ),

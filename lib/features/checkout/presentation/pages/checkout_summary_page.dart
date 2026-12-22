@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/extensions/double_extension.dart';
+import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/router/app_routes.dart';
-import '../../../../core/utils/currency_formatter.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
 
@@ -12,8 +13,8 @@ class CheckoutSummaryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final textTheme = context.textTheme;
+    final colorScheme = context.colorScheme;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Checkout Summary')),
@@ -27,7 +28,7 @@ class CheckoutSummaryPage extends StatelessWidget {
                   children: [
                     Text(
                       'Order Items (${state.totalItemCount})',
-                      style: theme.textTheme.titleMedium?.copyWith(
+                      style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -47,11 +48,11 @@ class CheckoutSummaryPage extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                             subtitle: Text(
-                              '${item.quantity} x ${CurrencyFormatter.format(item.unitPrice)}',
+                              '${item.quantity} x ${item.unitPrice.toCurrency}',
                             ),
                             trailing: Text(
-                              CurrencyFormatter.format(item.lineTotal),
-                              style: theme.textTheme.titleSmall?.copyWith(
+                              item.lineTotal.toCurrency,
+                              style: textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -62,7 +63,7 @@ class CheckoutSummaryPage extends StatelessWidget {
                     const SizedBox(height: 20),
                     Text(
                       'Payment Summary',
-                      style: theme.textTheme.titleMedium?.copyWith(
+                      style: textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -74,28 +75,26 @@ class CheckoutSummaryPage extends StatelessWidget {
                           children: [
                             _SummaryRow(
                               label: 'Subtotal',
-                              value: CurrencyFormatter.format(state.subtotal),
+                              value: state.subtotal.toCurrency,
                             ),
                             const SizedBox(height: 8),
                             _SummaryRow(
                               label: 'Delivery Charge',
-                              value: CurrencyFormatter.format(
-                                state.deliveryCharge,
-                              ),
+                              value: state.deliveryCharge.toCurrency,
                             ),
                             const Divider(height: 24),
                             Row(
                               children: [
                                 Text(
                                   'Total',
-                                  style: theme.textTheme.titleMedium?.copyWith(
+                                  style: textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 const Spacer(),
                                 Text(
-                                  CurrencyFormatter.format(state.grandTotal),
-                                  style: theme.textTheme.titleLarge?.copyWith(
+                                  state.grandTotal.toCurrency,
+                                  style: textTheme.titleLarge?.copyWith(
                                     color: colorScheme.primary,
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -125,9 +124,7 @@ class CheckoutSummaryPage extends StatelessWidget {
                             }
                           },
                     icon: const Icon(Icons.check_circle_outline_rounded),
-                    label: Text(
-                      'Place Order (${CurrencyFormatter.format(state.grandTotal)})',
-                    ),
+                    label: Text('Place Order (${state.grandTotal.toCurrency})'),
                   ),
                 ),
               ),
@@ -147,21 +144,19 @@ class _SummaryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final textTheme = context.textTheme;
     return Row(
       children: [
         Text(
           label,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+          style: textTheme.bodyMedium?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
           ),
         ),
         const Spacer(),
         Text(
           value,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
       ],
     );

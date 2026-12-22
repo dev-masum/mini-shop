@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../../core/constants/app_constants.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/observability/app_logger.dart';
 import '../models/cart_item_model.dart';
@@ -20,10 +19,11 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
   final SharedPreferences _prefs;
   final AppLogger _logger;
   static const _tag = 'CART_DS';
+  static const _storageKey = 'mini_shop_cart_items_v1';
 
   @override
   Future<List<CartItemModel>> getCartItems() async {
-    final raw = _prefs.getString(AppConstants.cartStorageKey);
+    final raw = _prefs.getString(_storageKey);
     if (raw == null || raw.isEmpty) {
       return const <CartItemModel>[];
     }
@@ -45,7 +45,7 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
         error: e,
         stackTrace: st,
       );
-      await _prefs.remove(AppConstants.cartStorageKey);
+      await _prefs.remove(_storageKey);
       throw const CacheException('Saved cart data was corrupted and reset.');
     } on TypeError catch (e, st) {
       _logger.warning(
@@ -54,7 +54,7 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
         error: e,
         stackTrace: st,
       );
-      await _prefs.remove(AppConstants.cartStorageKey);
+      await _prefs.remove(_storageKey);
       throw const CacheException('Saved cart data was corrupted and reset.');
     }
   }
@@ -63,7 +63,7 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
   Future<void> saveCartItems(List<CartItemModel> items) async {
     try {
       final encoded = jsonEncode(items.map((e) => e.toJson()).toList());
-      final ok = await _prefs.setString(AppConstants.cartStorageKey, encoded);
+      final ok = await _prefs.setString(_storageKey, encoded);
       if (!ok) {
         throw const CacheException('Failed to persist cart items.');
       }

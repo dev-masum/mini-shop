@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/utils/currency_formatter.dart';
+import '../../../../core/extensions/double_extension.dart';
+import '../../../../core/extensions/theme_context_extension.dart';
 
 class CartTotalBar extends StatelessWidget {
   const CartTotalBar({
@@ -18,8 +19,8 @@ class CartTotalBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final textTheme = context.textTheme;
+    final colorScheme = context.colorScheme;
 
     return SafeArea(
       top: false,
@@ -36,28 +37,22 @@ class CartTotalBar extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _PriceRow(
-              label: 'Subtotal',
-              value: CurrencyFormatter.format(subtotal),
-            ),
+            _PriceRow(label: 'Subtotal', value: subtotal.toCurrency),
             const SizedBox(height: 6),
-            _PriceRow(
-              label: 'Delivery',
-              value: CurrencyFormatter.format(deliveryCharge),
-            ),
+            _PriceRow(label: 'Delivery', value: deliveryCharge.toCurrency),
             const Divider(height: 20),
             Row(
               children: [
                 Text(
                   'Total',
-                  style: theme.textTheme.titleMedium?.copyWith(
+                  style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const Spacer(),
                 Text(
-                  CurrencyFormatter.format(grandTotal),
-                  style: theme.textTheme.titleLarge?.copyWith(
+                  grandTotal.toCurrency,
+                  style: textTheme.titleLarge?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.w800,
                   ),
@@ -84,21 +79,19 @@ class _PriceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final textTheme = context.textTheme;
     return Row(
       children: [
         Text(
           label,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+          style: textTheme.bodyMedium?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
           ),
         ),
         const Spacer(),
         Text(
           value,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
       ],
     );

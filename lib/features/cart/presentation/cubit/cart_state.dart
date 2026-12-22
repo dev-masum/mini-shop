@@ -1,6 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../../../../core/constants/app_constants.dart';
 import '../../domain/entities/cart_item.dart';
 
 part 'cart_state.freezed.dart';
@@ -22,8 +21,7 @@ abstract class CartState with _$CartState {
   double get subtotal =>
       items.fold<double>(0, (sum, item) => sum + item.lineTotal);
 
-  double get deliveryCharge =>
-      items.isEmpty ? 0.0 : AppConstants.deliveryCharge;
+  double get deliveryCharge => items.isEmpty ? 0.0 : 5.0;
 
   double get grandTotal => subtotal + deliveryCharge;
 }

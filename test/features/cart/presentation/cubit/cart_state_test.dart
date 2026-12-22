@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mini_shop/core/constants/app_constants.dart';
 import 'package:mini_shop/features/cart/domain/entities/cart_item.dart';
 import 'package:mini_shop/features/cart/presentation/cubit/cart_state.dart';
 
@@ -43,7 +42,7 @@ void main() {
       expect(state.isEmpty, isFalse);
       expect(state.totalItemCount, 3);
       expect(state.subtotal, closeTo(32.25, 0.0001));
-      expect(state.deliveryCharge, AppConstants.deliveryCharge);
+      expect(state.deliveryCharge, 5.0);
       expect(state.grandTotal, closeTo(37.25, 0.0001));
     });
   });

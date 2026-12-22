@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/extensions/snackbar_context_extension.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/widgets/empty_state_view.dart';
 import '../cubit/cart_cubit.dart';
@@ -47,15 +48,9 @@ class CartPage extends StatelessWidget {
                       onIncrement: () {
                         final ok = cartCubit.incrementQuantity(item.productId);
                         if (!ok) {
-                          ScaffoldMessenger.of(context)
-                            ..hideCurrentSnackBar()
-                            ..showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Maximum available stock reached',
-                                ),
-                              ),
-                            );
+                          context.showSnackBar(
+                            'Maximum available stock reached',
+                          );
                         }
                       },
                       onDecrement: () =>

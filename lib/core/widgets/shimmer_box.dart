@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../extensions/theme_context_extension.dart';
+
 class ShimmerBox extends StatelessWidget {
   const ShimmerBox({super.key, this.width, this.height, this.borderRadius = 8});
 
@@ -10,8 +12,8 @@ class ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colorScheme = context.colorScheme;
+    final isDark = context.isDark;
 
     return Shimmer.fromColors(
       baseColor: isDark

@@ -4,7 +4,6 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/products/data/datasources/product_api_client.dart';
-import '../constants/api_constants.dart';
 import '../network/connectivity_interceptor.dart';
 import '../network/network_info.dart';
 import '../observability/analytics_tracker.dart';
@@ -29,10 +28,10 @@ abstract class RegisterModule {
   ) {
     final dio = Dio(
       BaseOptions(
-        baseUrl: ApiConstants.baseUrl,
-        connectTimeout: ApiConstants.connectTimeout,
-        receiveTimeout: ApiConstants.receiveTimeout,
-        sendTimeout: ApiConstants.sendTimeout,
+        baseUrl: 'https://dummyjson.com',
+        connectTimeout: const Duration(seconds: 15),
+        receiveTimeout: const Duration(seconds: 15),
+        sendTimeout: const Duration(seconds: 15),
         headers: const {'Accept': 'application/json'},
       ),
     );
