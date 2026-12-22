@@ -1,0 +1,46 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ / Android Studio / VS Code
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# FVM - keep .fvmrc committed, ignore cached SDK symlink
+
+# Coverage
+coverage/
+
+# Android / Gradle generated
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+
+# Note: generated Dart files (*.g.dart, *.freezed.dart, *.config.dart)
+# are intentionally COMMITTED so `flutter pub get && flutter run` works
+# with zero extra setup.
+
+# FVM Version Cache
+.fvm/
