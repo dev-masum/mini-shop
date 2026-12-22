@@ -15,78 +15,30 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProductListState {
 
- ProductListStatus get status; List<Product> get products; List<Category> get categories; String? get selectedCategorySlug; String get searchQuery; int get skip; int get total; bool get hasReachedMax; bool get isLoadingMore; Failure? get failure; Failure? get loadMoreFailure; Failure? get refreshFailure; int get refreshErrorVersion;
-/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$ProductListStateCopyWith<ProductListState> get copyWith => _$ProductListStateCopyWithImpl<ProductListState>(this as ProductListState, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  final _this = this as ProductListState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListState&&(identical(other.status, _this.status) || other.status == _this.status)&&const DeepCollectionEquality().equals(other.products, _this.products)&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&(identical(other.selectedCategorySlug, _this.selectedCategorySlug) || other.selectedCategorySlug == _this.selectedCategorySlug)&&(identical(other.searchQuery, _this.searchQuery) || other.searchQuery == _this.searchQuery)&&(identical(other.skip, _this.skip) || other.skip == _this.skip)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.hasReachedMax, _this.hasReachedMax) || other.hasReachedMax == _this.hasReachedMax)&&(identical(other.isLoadingMore, _this.isLoadingMore) || other.isLoadingMore == _this.isLoadingMore)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&(identical(other.loadMoreFailure, _this.loadMoreFailure) || other.loadMoreFailure == _this.loadMoreFailure)&&(identical(other.refreshFailure, _this.refreshFailure) || other.refreshFailure == _this.refreshFailure)&&(identical(other.refreshErrorVersion, _this.refreshErrorVersion) || other.refreshErrorVersion == _this.refreshErrorVersion));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListState);
 }
 
 
 @override
-int get hashCode {
-  final _this = this as ProductListState;
-  return Object.hash(runtimeType,_this.status,const DeepCollectionEquality().hash(_this.products),const DeepCollectionEquality().hash(_this.categories),_this.selectedCategorySlug,_this.searchQuery,_this.skip,_this.total,_this.hasReachedMax,_this.isLoadingMore,_this.failure,_this.loadMoreFailure,_this.refreshFailure,_this.refreshErrorVersion);
-}
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  final _this = this as ProductListState;
-  return 'ProductListState(status: ${_this.status}, products: ${_this.products}, categories: ${_this.categories}, selectedCategorySlug: ${_this.selectedCategorySlug}, searchQuery: ${_this.searchQuery}, skip: ${_this.skip}, total: ${_this.total}, hasReachedMax: ${_this.hasReachedMax}, isLoadingMore: ${_this.isLoadingMore}, failure: ${_this.failure}, loadMoreFailure: ${_this.loadMoreFailure}, refreshFailure: ${_this.refreshFailure}, refreshErrorVersion: ${_this.refreshErrorVersion})';
+    return 'ProductListState()';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $ProductListStateCopyWith<$Res>  {
-  factory $ProductListStateCopyWith(ProductListState value, $Res Function(ProductListState) _then) = _$ProductListStateCopyWithImpl;
-@useResult
-$Res call({
- ProductListStatus status, List<Product> products, List<Category> categories, String? selectedCategorySlug, String searchQuery, int skip, int total, bool hasReachedMax, bool isLoadingMore, Failure? failure, Failure? loadMoreFailure, Failure? refreshFailure, int refreshErrorVersion
-});
-
-
-
-
-}
-/// @nodoc
-class _$ProductListStateCopyWithImpl<$Res>
-    implements $ProductListStateCopyWith<$Res> {
-  _$ProductListStateCopyWithImpl(this._self, this._then);
-
-  final ProductListState _self;
-  final $Res Function(ProductListState) _then;
-
-/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? products = null,Object? categories = null,Object? selectedCategorySlug = freezed,Object? searchQuery = null,Object? skip = null,Object? total = null,Object? hasReachedMax = null,Object? isLoadingMore = null,Object? failure = freezed,Object? loadMoreFailure = freezed,Object? refreshFailure = freezed,Object? refreshErrorVersion = null,}) {
-  return _then(ProductListState(
-status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as ProductListStatus,products: null == products ? _self.products : products // ignore: cast_nullable_to_non_nullable
-as List<Product>,categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
-as List<Category>,selectedCategorySlug: freezed == selectedCategorySlug ? _self.selectedCategorySlug : selectedCategorySlug // ignore: cast_nullable_to_non_nullable
-as String?,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,skip: null == skip ? _self.skip : skip // ignore: cast_nullable_to_non_nullable
-as int,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
-as int,hasReachedMax: null == hasReachedMax ? _self.hasReachedMax : hasReachedMax // ignore: cast_nullable_to_non_nullable
-as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
-as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure?,loadMoreFailure: freezed == loadMoreFailure ? _self.loadMoreFailure : loadMoreFailure // ignore: cast_nullable_to_non_nullable
-as Failure?,refreshFailure: freezed == refreshFailure ? _self.refreshFailure : refreshFailure // ignore: cast_nullable_to_non_nullable
-as Failure?,refreshErrorVersion: null == refreshErrorVersion ? _self.refreshErrorVersion : refreshErrorVersion // ignore: cast_nullable_to_non_nullable
-as int,
-  ));
-}
-
+class $ProductListStateCopyWith<$Res>  {
+$ProductListStateCopyWith(ProductListState _, $Res Function(ProductListState) __);
 }
 
 
@@ -104,11 +56,15 @@ extension ProductListStatePatterns on ProductListState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ProductListState value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProductListInitial value)?  initial,TResult Function( ProductListLoading value)?  loading,TResult Function( ProductListEmpty value)?  empty,TResult Function( ProductListFailure value)?  failure,TResult Function( ProductListLoaded value)?  loaded,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _ProductListState() when $default != null:
-return $default(_that);case _:
+case ProductListInitial() when initial != null:
+return initial(_that);case ProductListLoading() when loading != null:
+return loading(_that);case ProductListEmpty() when empty != null:
+return empty(_that);case ProductListFailure() when failure != null:
+return failure(_that);case ProductListLoaded() when loaded != null:
+return loaded(_that);case _:
   return orElse();
 
 }
@@ -126,14 +82,15 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ProductListState value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProductListInitial value)  initial,required TResult Function( ProductListLoading value)  loading,required TResult Function( ProductListEmpty value)  empty,required TResult Function( ProductListFailure value)  failure,required TResult Function( ProductListLoaded value)  loaded,}){
 final _that = this;
 switch (_that) {
-case _ProductListState():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
+case ProductListInitial():
+return initial(_that);case ProductListLoading():
+return loading(_that);case ProductListEmpty():
+return empty(_that);case ProductListFailure():
+return failure(_that);case ProductListLoaded():
+return loaded(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -147,11 +104,15 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ProductListState value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProductListInitial value)?  initial,TResult? Function( ProductListLoading value)?  loading,TResult? Function( ProductListEmpty value)?  empty,TResult? Function( ProductListFailure value)?  failure,TResult? Function( ProductListLoaded value)?  loaded,}){
 final _that = this;
 switch (_that) {
-case _ProductListState() when $default != null:
-return $default(_that);case _:
+case ProductListInitial() when initial != null:
+return initial(_that);case ProductListLoading() when loading != null:
+return loading(_that);case ProductListEmpty() when empty != null:
+return empty(_that);case ProductListFailure() when failure != null:
+return failure(_that);case ProductListLoaded() when loaded != null:
+return loaded(_that);case _:
   return null;
 
 }
@@ -168,10 +129,14 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProductListStatus status,  List<Product> products,  List<Category> categories,  String? selectedCategorySlug,  String searchQuery,  int skip,  int total,  bool hasReachedMax,  bool isLoadingMore,  Failure? failure,  Failure? loadMoreFailure,  Failure? refreshFailure,  int refreshErrorVersion)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String searchQuery,  bool isRefreshing)?  empty,TResult Function( Failure failure)?  failure,TResult Function( List<Product> products,  bool isLoadingMore,  bool isRefreshing,  Failure? loadMoreFailure,  Failure? refreshFailure,  int refreshErrorVersion)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _ProductListState() when $default != null:
-return $default(_that.status,_that.products,_that.categories,_that.selectedCategorySlug,_that.searchQuery,_that.skip,_that.total,_that.hasReachedMax,_that.isLoadingMore,_that.failure,_that.loadMoreFailure,_that.refreshFailure,_that.refreshErrorVersion);case _:
+case ProductListInitial() when initial != null:
+return initial();case ProductListLoading() when loading != null:
+return loading();case ProductListEmpty() when empty != null:
+return empty(_that.searchQuery,_that.isRefreshing);case ProductListFailure() when failure != null:
+return failure(_that.failure);case ProductListLoaded() when loaded != null:
+return loaded(_that.products,_that.isLoadingMore,_that.isRefreshing,_that.loadMoreFailure,_that.refreshFailure,_that.refreshErrorVersion);case _:
   return orElse();
 
 }
@@ -189,13 +154,14 @@ return $default(_that.status,_that.products,_that.categories,_that.selectedCateg
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProductListStatus status,  List<Product> products,  List<Category> categories,  String? selectedCategorySlug,  String searchQuery,  int skip,  int total,  bool hasReachedMax,  bool isLoadingMore,  Failure? failure,  Failure? loadMoreFailure,  Failure? refreshFailure,  int refreshErrorVersion)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String searchQuery,  bool isRefreshing)  empty,required TResult Function( Failure failure)  failure,required TResult Function( List<Product> products,  bool isLoadingMore,  bool isRefreshing,  Failure? loadMoreFailure,  Failure? refreshFailure,  int refreshErrorVersion)  loaded,}) {final _that = this;
 switch (_that) {
-case _ProductListState():
-return $default(_that.status,_that.products,_that.categories,_that.selectedCategorySlug,_that.searchQuery,_that.skip,_that.total,_that.hasReachedMax,_that.isLoadingMore,_that.failure,_that.loadMoreFailure,_that.refreshFailure,_that.refreshErrorVersion);case _:
-  throw StateError('Unexpected subclass');
-
-}
+case ProductListInitial():
+return initial();case ProductListLoading():
+return loading();case ProductListEmpty():
+return empty(_that.searchQuery,_that.isRefreshing);case ProductListFailure():
+return failure(_that.failure);case ProductListLoaded():
+return loaded(_that.products,_that.isLoadingMore,_that.isRefreshing,_that.loadMoreFailure,_that.refreshFailure,_that.refreshErrorVersion);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -209,10 +175,14 @@ return $default(_that.status,_that.products,_that.categories,_that.selectedCateg
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProductListStatus status,  List<Product> products,  List<Category> categories,  String? selectedCategorySlug,  String searchQuery,  int skip,  int total,  bool hasReachedMax,  bool isLoadingMore,  Failure? failure,  Failure? loadMoreFailure,  Failure? refreshFailure,  int refreshErrorVersion)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String searchQuery,  bool isRefreshing)?  empty,TResult? Function( Failure failure)?  failure,TResult? Function( List<Product> products,  bool isLoadingMore,  bool isRefreshing,  Failure? loadMoreFailure,  Failure? refreshFailure,  int refreshErrorVersion)?  loaded,}) {final _that = this;
 switch (_that) {
-case _ProductListState() when $default != null:
-return $default(_that.status,_that.products,_that.categories,_that.selectedCategorySlug,_that.searchQuery,_that.skip,_that.total,_that.hasReachedMax,_that.isLoadingMore,_that.failure,_that.loadMoreFailure,_that.refreshFailure,_that.refreshErrorVersion);case _:
+case ProductListInitial() when initial != null:
+return initial();case ProductListLoading() when loading != null:
+return loading();case ProductListEmpty() when empty != null:
+return empty(_that.searchQuery,_that.isRefreshing);case ProductListFailure() when failure != null:
+return failure(_that.failure);case ProductListLoaded() when loaded != null:
+return loaded(_that.products,_that.isLoadingMore,_that.isRefreshing,_that.loadMoreFailure,_that.refreshFailure,_that.refreshErrorVersion);case _:
   return null;
 
 }
@@ -223,69 +193,110 @@ return $default(_that.status,_that.products,_that.categories,_that.selectedCateg
 /// @nodoc
 
 
-class _ProductListState implements ProductListState {
-  const _ProductListState({this.status = ProductListStatus.initial,  List<Product> products = const <Product>[],  List<Category> categories = const <Category>[], this.selectedCategorySlug, this.searchQuery = '', this.skip = 0, this.total = 0, this.hasReachedMax = false, this.isLoadingMore = false, this.failure, this.loadMoreFailure, this.refreshFailure, this.refreshErrorVersion = 0}): _products = products,_categories = categories;
+class ProductListInitial implements ProductListState {
+  const ProductListInitial();
   
 
-@override@JsonKey() final  ProductListStatus status;
- final  List<Product> _products;
-@override@JsonKey() List<Product> get products {
-  if (_products is EqualUnmodifiableListView) return _products;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_products);
-}
 
- final  List<Category> _categories;
-@override@JsonKey() List<Category> get categories {
-  if (_categories is EqualUnmodifiableListView) return _categories;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_categories);
-}
 
-@override final  String? selectedCategorySlug;
-@override@JsonKey() final  String searchQuery;
-@override@JsonKey() final  int skip;
-@override@JsonKey() final  int total;
-@override@JsonKey() final  bool hasReachedMax;
-@override@JsonKey() final  bool isLoadingMore;
-@override final  Failure? failure;
-@override final  Failure? loadMoreFailure;
-@override final  Failure? refreshFailure;
-@override@JsonKey() final  int refreshErrorVersion;
-
-/// Create a copy of ProductListState
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$ProductListStateCopyWith<_ProductListState> get copyWith => __$ProductListStateCopyWithImpl<_ProductListState>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductListState&&(identical(other.status, status) || other.status == status)&&const DeepCollectionEquality().equals(other.products, _products)&&const DeepCollectionEquality().equals(other.categories, _categories)&&(identical(other.selectedCategorySlug, selectedCategorySlug) || other.selectedCategorySlug == selectedCategorySlug)&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.skip, skip) || other.skip == skip)&&(identical(other.total, total) || other.total == total)&&(identical(other.hasReachedMax, hasReachedMax) || other.hasReachedMax == hasReachedMax)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure)&&(identical(other.refreshFailure, refreshFailure) || other.refreshFailure == refreshFailure)&&(identical(other.refreshErrorVersion, refreshErrorVersion) || other.refreshErrorVersion == refreshErrorVersion));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListInitial);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ProductListState.initial()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class ProductListLoading implements ProductListState {
+  const ProductListLoading();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListLoading);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'ProductListState.loading()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class ProductListEmpty implements ProductListState {
+  const ProductListEmpty({this.searchQuery = '', this.isRefreshing = false});
+  
+
+@JsonKey() final  String searchQuery;
+@JsonKey() final  bool isRefreshing;
+
+/// Create a copy of ProductListState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductListEmptyCopyWith<ProductListEmpty> get copyWith => _$ProductListEmptyCopyWithImpl<ProductListEmpty>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListEmpty&&(identical(other.searchQuery, searchQuery) || other.searchQuery == searchQuery)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,const DeepCollectionEquality().hash(_products),const DeepCollectionEquality().hash(_categories),selectedCategorySlug,searchQuery,skip,total,hasReachedMax,isLoadingMore,failure,loadMoreFailure,refreshFailure,refreshErrorVersion);
+    return Object.hash(runtimeType,searchQuery,isRefreshing);
 }
 
 @override
 String toString() {
-    return 'ProductListState(status: $status, products: $products, categories: $categories, selectedCategorySlug: $selectedCategorySlug, searchQuery: $searchQuery, skip: $skip, total: $total, hasReachedMax: $hasReachedMax, isLoadingMore: $isLoadingMore, failure: $failure, loadMoreFailure: $loadMoreFailure, refreshFailure: $refreshFailure, refreshErrorVersion: $refreshErrorVersion)';
+    return 'ProductListState.empty(searchQuery: $searchQuery, isRefreshing: $isRefreshing)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$ProductListStateCopyWith<$Res> implements $ProductListStateCopyWith<$Res> {
-  factory _$ProductListStateCopyWith(_ProductListState value, $Res Function(_ProductListState) _then) = __$ProductListStateCopyWithImpl;
-@override @useResult
+abstract mixin class $ProductListEmptyCopyWith<$Res> implements $ProductListStateCopyWith<$Res> {
+  factory $ProductListEmptyCopyWith(ProductListEmpty value, $Res Function(ProductListEmpty) _then) = _$ProductListEmptyCopyWithImpl;
+@useResult
 $Res call({
- ProductListStatus status, List<Product> products, List<Category> categories, String? selectedCategorySlug, String searchQuery, int skip, int total, bool hasReachedMax, bool isLoadingMore, Failure? failure, Failure? loadMoreFailure, Failure? refreshFailure, int refreshErrorVersion
+ String searchQuery, bool isRefreshing
 });
 
 
@@ -293,28 +304,169 @@ $Res call({
 
 }
 /// @nodoc
-class __$ProductListStateCopyWithImpl<$Res>
-    implements _$ProductListStateCopyWith<$Res> {
-  __$ProductListStateCopyWithImpl(this._self, this._then);
+class _$ProductListEmptyCopyWithImpl<$Res>
+    implements $ProductListEmptyCopyWith<$Res> {
+  _$ProductListEmptyCopyWithImpl(this._self, this._then);
 
-  final _ProductListState _self;
-  final $Res Function(_ProductListState) _then;
+  final ProductListEmpty _self;
+  final $Res Function(ProductListEmpty) _then;
 
 /// Create a copy of ProductListState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? products = null,Object? categories = null,Object? selectedCategorySlug = freezed,Object? searchQuery = null,Object? skip = null,Object? total = null,Object? hasReachedMax = null,Object? isLoadingMore = null,Object? failure = freezed,Object? loadMoreFailure = freezed,Object? refreshFailure = freezed,Object? refreshErrorVersion = null,}) {
-  return _then(_ProductListState(
-status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as ProductListStatus,products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
-as List<Product>,categories: null == categories ? _self._categories : categories // ignore: cast_nullable_to_non_nullable
-as List<Category>,selectedCategorySlug: freezed == selectedCategorySlug ? _self.selectedCategorySlug : selectedCategorySlug // ignore: cast_nullable_to_non_nullable
-as String?,searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
-as String,skip: null == skip ? _self.skip : skip // ignore: cast_nullable_to_non_nullable
-as int,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
-as int,hasReachedMax: null == hasReachedMax ? _self.hasReachedMax : hasReachedMax // ignore: cast_nullable_to_non_nullable
-as bool,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
-as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as Failure?,loadMoreFailure: freezed == loadMoreFailure ? _self.loadMoreFailure : loadMoreFailure // ignore: cast_nullable_to_non_nullable
+@pragma('vm:prefer-inline') $Res call({Object? searchQuery = null,Object? isRefreshing = null,}) {
+  return _then(ProductListEmpty(
+searchQuery: null == searchQuery ? _self.searchQuery : searchQuery // ignore: cast_nullable_to_non_nullable
+as String,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ProductListFailure implements ProductListState {
+  const ProductListFailure(this.failure);
+  
+
+ final  Failure failure;
+
+/// Create a copy of ProductListState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductListFailureCopyWith<ProductListFailure> get copyWith => _$ProductListFailureCopyWithImpl<ProductListFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListFailure&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,failure);
+}
+
+@override
+String toString() {
+    return 'ProductListState.failure(failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductListFailureCopyWith<$Res> implements $ProductListStateCopyWith<$Res> {
+  factory $ProductListFailureCopyWith(ProductListFailure value, $Res Function(ProductListFailure) _then) = _$ProductListFailureCopyWithImpl;
+@useResult
+$Res call({
+ Failure failure
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductListFailureCopyWithImpl<$Res>
+    implements $ProductListFailureCopyWith<$Res> {
+  _$ProductListFailureCopyWithImpl(this._self, this._then);
+
+  final ProductListFailure _self;
+  final $Res Function(ProductListFailure) _then;
+
+/// Create a copy of ProductListState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
+  return _then(ProductListFailure(
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as Failure,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ProductListLoaded implements ProductListState {
+  const ProductListLoaded({required  List<Product> products, this.isLoadingMore = false, this.isRefreshing = false, this.loadMoreFailure, this.refreshFailure, this.refreshErrorVersion = 0}): _products = products;
+  
+
+ final  List<Product> _products;
+ List<Product> get products {
+  if (_products is EqualUnmodifiableListView) return _products;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_products);
+}
+
+@JsonKey() final  bool isLoadingMore;
+@JsonKey() final  bool isRefreshing;
+ final  Failure? loadMoreFailure;
+ final  Failure? refreshFailure;
+@JsonKey() final  int refreshErrorVersion;
+
+/// Create a copy of ProductListState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductListLoadedCopyWith<ProductListLoaded> get copyWith => _$ProductListLoadedCopyWithImpl<ProductListLoaded>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductListLoaded&&const DeepCollectionEquality().equals(other.products, _products)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.isRefreshing, isRefreshing) || other.isRefreshing == isRefreshing)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure)&&(identical(other.refreshFailure, refreshFailure) || other.refreshFailure == refreshFailure)&&(identical(other.refreshErrorVersion, refreshErrorVersion) || other.refreshErrorVersion == refreshErrorVersion));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_products),isLoadingMore,isRefreshing,loadMoreFailure,refreshFailure,refreshErrorVersion);
+}
+
+@override
+String toString() {
+    return 'ProductListState.loaded(products: $products, isLoadingMore: $isLoadingMore, isRefreshing: $isRefreshing, loadMoreFailure: $loadMoreFailure, refreshFailure: $refreshFailure, refreshErrorVersion: $refreshErrorVersion)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductListLoadedCopyWith<$Res> implements $ProductListStateCopyWith<$Res> {
+  factory $ProductListLoadedCopyWith(ProductListLoaded value, $Res Function(ProductListLoaded) _then) = _$ProductListLoadedCopyWithImpl;
+@useResult
+$Res call({
+ List<Product> products, bool isLoadingMore, bool isRefreshing, Failure? loadMoreFailure, Failure? refreshFailure, int refreshErrorVersion
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductListLoadedCopyWithImpl<$Res>
+    implements $ProductListLoadedCopyWith<$Res> {
+  _$ProductListLoadedCopyWithImpl(this._self, this._then);
+
+  final ProductListLoaded _self;
+  final $Res Function(ProductListLoaded) _then;
+
+/// Create a copy of ProductListState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? products = null,Object? isLoadingMore = null,Object? isRefreshing = null,Object? loadMoreFailure = freezed,Object? refreshFailure = freezed,Object? refreshErrorVersion = null,}) {
+  return _then(ProductListLoaded(
+products: null == products ? _self._products : products // ignore: cast_nullable_to_non_nullable
+as List<Product>,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,isRefreshing: null == isRefreshing ? _self.isRefreshing : isRefreshing // ignore: cast_nullable_to_non_nullable
+as bool,loadMoreFailure: freezed == loadMoreFailure ? _self.loadMoreFailure : loadMoreFailure // ignore: cast_nullable_to_non_nullable
 as Failure?,refreshFailure: freezed == refreshFailure ? _self.refreshFailure : refreshFailure // ignore: cast_nullable_to_non_nullable
 as Failure?,refreshErrorVersion: null == refreshErrorVersion ? _self.refreshErrorVersion : refreshErrorVersion // ignore: cast_nullable_to_non_nullable
 as int,

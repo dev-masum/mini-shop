@@ -13,6 +13,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart' as _i895;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:go_router/go_router.dart' as _i583;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
@@ -43,6 +44,8 @@ import '../../features/products/presentation/bloc/product_detail_cubit.dart'
     as _i943;
 import '../../features/products/presentation/bloc/product_list_bloc.dart'
     as _i848;
+import '../../features/products/presentation/cubit/category_cubit.dart'
+    as _i449;
 import '../network/api_error_handler.dart' as _i246;
 import '../network/network_info.dart' as _i932;
 import '../observability/analytics_tracker.dart' as _i926;
@@ -129,6 +132,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i246.ApiErrorHandler>(),
       ),
     );
+    gh.lazySingleton<_i583.GoRouter>(
+      () => registerModule.router(gh<_i115.AppRouteObserver>()),
+    );
     gh.lazySingleton<_i499.CartCubit>(
       () => _i499.CartCubit(
         gh<_i400.GetCartItems>(),
@@ -158,11 +164,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i256.SearchProducts>(
       () => _i256.SearchProducts(gh<_i963.ProductRepository>()),
     );
+    gh.factory<_i449.CategoryCubit>(
+      () => _i449.CategoryCubit(gh<_i2.GetCategories>()),
+    );
     gh.factory<_i848.ProductListBloc>(
       () => _i848.ProductListBloc(
         gh<_i143.GetProducts>(),
         gh<_i256.SearchProducts>(),
-        gh<_i2.GetCategories>(),
         gh<_i694.GetProductsByCategory>(),
         gh<_i926.AnalyticsTracker>(),
       ),

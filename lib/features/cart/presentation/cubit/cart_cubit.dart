@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -25,8 +23,10 @@ class CartCubit extends Cubit<CartState> {
   Future<void> loadCart() async {
     final result = await _getCartItems();
     result.fold(
-      onFailure: (_) => emit(state.copyWith(isHydrated: true)),
-      onSuccess: (items) => emit(CartState(items: items, isHydrated: true)),
+      onFailure: (failure) => emit(
+        state.copyWith(error: failure, errorVersion: state.errorVersion + 1),
+      ),
+      onSuccess: (items) => emit(CartState(items: items)),
     );
   }
 
@@ -57,7 +57,7 @@ class CartCubit extends Cubit<CartState> {
     }
 
     emit(state.copyWith(items: updated));
-    unawaited(_saveCartItems(updated));
+    _persist(updated);
     _analytics.trackEvent(
       'add_to_cart',
       parameters: {
@@ -80,7 +80,7 @@ class CartCubit extends Cubit<CartState> {
     final updated = List<CartItem>.from(state.items);
     updated[index] = current.copyWith(quantity: current.quantity + 1);
     emit(state.copyWith(items: updated));
-    unawaited(_saveCartItems(updated));
+    _persist(updated);
     return true;
   }
 
@@ -98,7 +98,7 @@ class CartCubit extends Cubit<CartState> {
     final updated = List<CartItem>.from(state.items);
     updated[index] = current.copyWith(quantity: current.quantity - 1);
     emit(state.copyWith(items: updated));
-    unawaited(_saveCartItems(updated));
+    _persist(updated);
   }
 
   void removeItem(int productId) {
@@ -108,7 +108,7 @@ class CartCubit extends Cubit<CartState> {
     if (updated.length == state.items.length) return;
 
     emit(state.copyWith(items: updated));
-    unawaited(_saveCartItems(updated));
+    _persist(updated);
     _analytics.trackEvent(
       'remove_from_cart',
       parameters: {'product_id': productId},
@@ -119,7 +119,7 @@ class CartCubit extends Cubit<CartState> {
     final itemCount = state.totalItemCount;
     final total = state.grandTotal;
     emit(state.copyWith(items: const <CartItem>[]));
-    await _saveCartItems(const <CartItem>[]);
+    await _persist(const <CartItem>[]);
     if (isOrderPlaced) {
       _analytics.trackEvent(
         'place_order',
@@ -127,5 +127,14 @@ class CartCubit extends Cubit<CartState> {
       );
     }
   }
-}
 
+  Future<void> _persist(List<CartItem> items) async {
+    final result = await _saveCartItems(items);
+    result.fold(
+      onFailure: (failure) => emit(
+        state.copyWith(error: failure, errorVersion: state.errorVersion + 1),
+      ),
+      onSuccess: (_) {},
+    );
+  }
+}

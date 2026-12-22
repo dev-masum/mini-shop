@@ -4,7 +4,6 @@ import 'package:mini_shop/core/error/result.dart';
 import 'package:mini_shop/core/observability/analytics_tracker.dart';
 import 'package:mini_shop/features/products/domain/entities/paginated_products.dart';
 import 'package:mini_shop/features/products/domain/entities/product.dart';
-import 'package:mini_shop/features/products/domain/usecases/get_categories.dart';
 import 'package:mini_shop/features/products/domain/usecases/get_products.dart';
 import 'package:mini_shop/features/products/domain/usecases/get_products_by_category.dart';
 import 'package:mini_shop/features/products/domain/usecases/search_products.dart';
@@ -17,8 +16,6 @@ class _MockGetProducts extends Mock implements GetProducts {}
 
 class _MockSearchProducts extends Mock implements SearchProducts {}
 
-class _MockGetCategories extends Mock implements GetCategories {}
-
 class _MockGetProductsByCategory extends Mock implements GetProductsByCategory {}
 
 class _MockAnalyticsTracker extends Mock implements AnalyticsTracker {}
@@ -26,7 +23,6 @@ class _MockAnalyticsTracker extends Mock implements AnalyticsTracker {}
 void main() {
   late _MockGetProducts getProducts;
   late _MockSearchProducts searchProducts;
-  late _MockGetCategories getCategories;
   late _MockGetProductsByCategory getProductsByCategory;
   late _MockAnalyticsTracker analytics;
 
@@ -45,7 +41,6 @@ void main() {
   setUp(() {
     getProducts = _MockGetProducts();
     searchProducts = _MockSearchProducts();
-    getCategories = _MockGetCategories();
     getProductsByCategory = _MockGetProductsByCategory();
     analytics = _MockAnalyticsTracker();
   });
@@ -72,7 +67,6 @@ void main() {
       return ProductListBloc(
         getProducts,
         searchProducts,
-        getCategories,
         getProductsByCategory,
         analytics,
       );

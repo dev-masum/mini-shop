@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/di/injection.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/extensions/double_extension.dart';
@@ -10,7 +9,6 @@ import '../../../../core/extensions/snackbar_context_extension.dart';
 import '../../../../core/extensions/theme_context_extension.dart';
 import '../../../../core/router/error_page.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
-import '../../domain/entities/product.dart';
 import '../bloc/product_detail_cubit.dart';
 import '../bloc/product_detail_state.dart';
 import '../widgets/cart_badge_button.dart';
@@ -20,25 +18,7 @@ class ProductDetailPage extends StatelessWidget {
   const ProductDetailPage({
     super.key,
     required this.productId,
-    this.initialProduct,
   });
-
-  final int productId;
-  final Product? initialProduct;
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider<ProductDetailCubit>(
-      create: (_) =>
-          sl<ProductDetailCubit>()
-            ..load(productId, initialProduct: initialProduct),
-      child: _ProductDetailView(productId: productId),
-    );
-  }
-}
-
-class _ProductDetailView extends StatelessWidget {
-  const _ProductDetailView({required this.productId});
 
   final int productId;
 
@@ -54,7 +34,14 @@ class _ProductDetailView extends StatelessWidget {
         title: const Text('Product Details'),
         actions: const [CartBadgeButton(), SizedBox(width: 4)],
       ),
-      body: BlocBuilder<ProductDetailCubit, ProductDetailState>(
+      body: BlocConsumer<ProductDetailCubit, ProductDetailState>(
+        listenWhen: (prev, curr) =>
+            prev.isRefreshing &&
+            !curr.isRefreshing &&
+            curr.status == ProductDetailStatus.loaded &&
+            curr.failure != null,
+        listener: (context, state) =>
+            context.showSnackBar(state.failure!.message),
         builder: (context, state) {
           return switch (state.status) {
             ProductDetailStatus.loading => const Center(

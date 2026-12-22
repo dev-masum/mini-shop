@@ -1,5 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
+import 'package:go_router/go_router.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -9,6 +10,8 @@ import '../network/network_info.dart';
 import '../observability/analytics_tracker.dart';
 import '../observability/app_dio_interceptor.dart';
 import '../observability/app_logger.dart';
+import '../observability/app_route_observer.dart';
+import '../router/app_router.dart';
 
 @module
 abstract class RegisterModule {
@@ -44,4 +47,8 @@ abstract class RegisterModule {
 
   @lazySingleton
   ProductApiClient productApiClient(Dio dio) => ProductApiClient(dio);
+
+  @lazySingleton
+  GoRouter router(AppRouteObserver routeObserver) =>
+      createAppRouter(routeObserver: routeObserver);
 }

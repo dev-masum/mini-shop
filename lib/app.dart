@@ -1,38 +1,18 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection.dart';
-import 'core/observability/app_route_observer.dart';
-import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_cubit.dart';
 import 'features/cart/presentation/cubit/cart_cubit.dart';
+import 'features/cart/presentation/cubit/cart_state.dart';
 
-class MiniShopApp extends StatefulWidget {
+class MiniShopApp extends StatelessWidget {
   const MiniShopApp({super.key});
 
-  @override
-  State<MiniShopApp> createState() => _MiniShopAppState();
-}
-
-class _MiniShopAppState extends State<MiniShopApp> {
-  late final GoRouter _router;
-
-  @override
-  void initState() {
-    super.initState();
-    _router = createAppRouter(
-      cartCubit: sl<CartCubit>(),
-      routeObserver: sl<AppRouteObserver>(),
-    );
-  }
-
-  @override
-  void dispose() {
-    _router.dispose();
-    super.dispose();
-  }
+  static final GlobalKey<ScaffoldMessengerState> _messengerKey =
+      GlobalKey<ScaffoldMessengerState>();
 
   @override
   Widget build(BuildContext context) {
@@ -41,17 +21,33 @@ class _MiniShopAppState extends State<MiniShopApp> {
         BlocProvider<CartCubit>.value(value: sl<CartCubit>()),
         BlocProvider<ThemeCubit>.value(value: sl<ThemeCubit>()),
       ],
-      child: BlocBuilder<ThemeCubit, ThemeMode>(
-        builder: (context, themeMode) {
-          return MaterialApp.router(
-            title: 'Mini Shop',
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
-            themeMode: themeMode,
-            routerConfig: _router,
-          );
+      child: BlocListener<CartCubit, CartState>(
+        listenWhen: (prev, curr) =>
+            curr.error != null && prev.errorVersion != curr.errorVersion,
+        listener: (context, state) {
+          _messengerKey.currentState
+            ?..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(state.error!.message),
+                duration: const Duration(seconds: 3),
+                persist: false,
+              ),
+            );
         },
+        child: BlocBuilder<ThemeCubit, ThemeMode>(
+          builder: (context, themeMode) {
+            return MaterialApp.router(
+              title: 'Mini Shop',
+              debugShowCheckedModeBanner: false,
+              scaffoldMessengerKey: _messengerKey,
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              themeMode: themeMode,
+              routerConfig: sl<GoRouter>(),
+            );
+          },
+        ),
       ),
     );
   }

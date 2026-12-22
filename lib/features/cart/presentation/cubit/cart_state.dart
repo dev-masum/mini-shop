@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/error/failures.dart';
 import '../../domain/entities/cart_item.dart';
 
 part 'cart_state.freezed.dart';
@@ -10,7 +11,8 @@ abstract class CartState with _$CartState {
 
   const factory CartState({
     @Default(<CartItem>[]) List<CartItem> items,
-    @Default(false) bool isHydrated,
+    Failure? error,
+    @Default(0) int errorVersion,
   }) = _CartState;
 
   bool get isEmpty => items.isEmpty;

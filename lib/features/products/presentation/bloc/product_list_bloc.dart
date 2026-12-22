@@ -5,9 +5,7 @@ import 'package:stream_transform/stream_transform.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/observability/analytics_tracker.dart';
-import '../../domain/entities/category.dart';
 import '../../domain/entities/paginated_products.dart';
-import '../../domain/usecases/get_categories.dart';
 import '../../domain/usecases/get_products.dart';
 import '../../domain/usecases/get_products_by_category.dart';
 import '../../domain/usecases/search_products.dart';
@@ -25,10 +23,9 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   ProductListBloc(
     this._getProducts,
     this._searchProducts,
-    this._getCategories,
     this._getProductsByCategory,
     this._analytics,
-  ) : super(const ProductListState()) {
+  ) : super(const ProductListInitial()) {
     on<ProductListStarted>(_onStarted);
     on<ProductListLoadMore>(_onLoadMore, transformer: droppable());
     on<ProductListRefreshed>(_onRefreshed);
@@ -36,97 +33,55 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       _onSearchQueryChanged,
       transformer: _debounceRestartable(const Duration(milliseconds: 400)),
     );
-    on<ProductListCategorySelected>(_onCategorySelected, transformer: restartable());
+    on<ProductListCategorySelected>(
+      _onCategorySelected,
+      transformer: restartable(),
+    );
     on<ProductListRetried>(_onRetried);
   }
 
   final GetProducts _getProducts;
   final SearchProducts _searchProducts;
-  final GetCategories _getCategories;
   final GetProductsByCategory _getProductsByCategory;
   final AnalyticsTracker _analytics;
+
+  String _activeQuery = '';
+  String? _activeCategorySlug;
+  int _total = 0;
+
+  bool _hasReachedMax(List<dynamic> products) => products.length >= _total;
 
   Future<void> _onStarted(
     ProductListStarted event,
     Emitter<ProductListState> emit,
   ) async {
-    emit(state.copyWith(status: ProductListStatus.loading, failure: null));
-
-    final results = await Future.wait([
-      _getProducts(limit: 10, skip: 0),
-      _getCategories(),
-    ]);
-
-    final productsResult = results[0] as Result<PaginatedProducts>;
-    final categoriesResult = results[1] as Result<List<Category>>;
-
-    final categories = categoriesResult.fold(
-      onFailure: (_) => state.categories,
-      onSuccess: (list) => list,
-    );
-
-    productsResult.fold(
-      onFailure: (failure) => emit(
-        state.copyWith(
-          status: ProductListStatus.failure,
-          categories: categories,
-          failure: failure,
-        ),
-      ),
-      onSuccess: (page) => emit(
-        state.copyWith(
-          status: page.items.isEmpty
-              ? ProductListStatus.empty
-              : ProductListStatus.loaded,
-          products: page.items,
-          categories: categories,
-          skip: page.items.length,
-          total: page.total,
-          hasReachedMax: !page.hasMore,
-          failure: null,
-          loadMoreFailure: null,
-        ),
-      ),
-    );
+    _activeQuery = '';
+    _activeCategorySlug = null;
+    await _loadFirstPage(emit);
   }
 
   Future<void> _onLoadMore(
     ProductListLoadMore event,
     Emitter<ProductListState> emit,
   ) async {
-    if (state.isLoadingMore ||
-        state.hasReachedMax ||
-        state.status != ProductListStatus.loaded) {
+    final current = state;
+    if (current is! ProductListLoaded ||
+        current.isLoadingMore ||
+        _hasReachedMax(current.products)) {
       return;
     }
 
-    emit(state.copyWith(isLoadingMore: true, loadMoreFailure: null));
+    emit(current.copyWith(isLoadingMore: true, loadMoreFailure: null));
 
-    final result = await _fetchPage(
-      query: state.searchQuery,
-      categorySlug: state.selectedCategorySlug,
-      skip: state.skip,
-    );
-
+    final result = await _fetchPage(skip: current.products.length);
     result.fold(
       onFailure: (failure) => emit(
-        state.copyWith(
-          isLoadingMore: false,
-          loadMoreFailure: failure,
-        ),
+        current.copyWith(isLoadingMore: false, loadMoreFailure: failure),
       ),
       onSuccess: (page) {
-        final merged = [...state.products, ...page.items];
-        emit(
-          state.copyWith(
-            isLoadingMore: false,
-            products: merged,
-            skip: merged.length,
-            total: page.total,
-            hasReachedMax: !page.hasMore || page.items.isEmpty,
-            loadMoreFailure: null,
-          ),
-        );
+        _total = page.total;
+        final merged = [...current.products, ...page.items];
+        emit(ProductListLoaded(products: merged));
       },
     );
   }
@@ -135,56 +90,29 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     ProductListRefreshed event,
     Emitter<ProductListState> emit,
   ) async {
-    final result = await _fetchPage(
-      query: state.searchQuery,
-      categorySlug: state.selectedCategorySlug,
-      skip: 0,
-    );
-
-    var categories = state.categories;
-    if (categories.isEmpty) {
-      final catResult = await _getCategories();
-      categories = catResult.fold(
-        onFailure: (_) => categories,
-        onSuccess: (list) => list,
-      );
+    final current = state;
+    if (current is ProductListLoaded) {
+      emit(current.copyWith(isRefreshing: true, refreshFailure: null));
+    } else if (current is ProductListEmpty) {
+      emit(current.copyWith(isRefreshing: true));
     }
 
+    final result = await _fetchPage(skip: 0);
     result.fold(
       onFailure: (failure) {
-        if (state.products.isNotEmpty) {
+        if (current is ProductListLoaded) {
           emit(
-            state.copyWith(
-              categories: categories,
+            current.copyWith(
+              isRefreshing: false,
               refreshFailure: failure,
-              refreshErrorVersion: state.refreshErrorVersion + 1,
+              refreshErrorVersion: current.refreshErrorVersion + 1,
             ),
           );
         } else {
-          emit(
-            state.copyWith(
-              status: ProductListStatus.failure,
-              categories: categories,
-              failure: failure,
-            ),
-          );
+          emit(ProductListFailure(failure));
         }
       },
-      onSuccess: (page) => emit(
-        state.copyWith(
-          status: page.items.isEmpty
-              ? ProductListStatus.empty
-              : ProductListStatus.loaded,
-          products: page.items,
-          categories: categories,
-          skip: page.items.length,
-          total: page.total,
-          hasReachedMax: !page.hasMore,
-          failure: null,
-          loadMoreFailure: null,
-          refreshFailure: null,
-        ),
-      ),
+      onSuccess: (page) => _emitFirstPage(page, emit),
     );
   }
 
@@ -193,170 +121,76 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
     Emitter<ProductListState> emit,
   ) async {
     final trimmed = event.query.trim();
-    if (trimmed == state.searchQuery &&
-        state.status != ProductListStatus.initial) {
+    if (trimmed == _activeQuery && state is! ProductListInitial) {
       return;
     }
 
-    // Search and category endpoints are separate on DummyJSON,
-    // so searching resets the category filter back to "All".
-    emit(
-      state.copyWith(
-        status: ProductListStatus.loading,
-        searchQuery: trimmed,
-        selectedCategorySlug:
-            trimmed.isNotEmpty ? null : state.selectedCategorySlug,
-        products: const [],
-        skip: 0,
-        total: 0,
-        hasReachedMax: false,
-        failure: null,
-        loadMoreFailure: null,
-      ),
-    );
-
+    _activeQuery = trimmed;
     if (trimmed.isNotEmpty) {
+      // Search and category endpoints are separate on DummyJSON.
+      _activeCategorySlug = null;
       _analytics.trackEvent('search_performed', parameters: {'query': trimmed});
     }
 
-    final result = await _fetchPage(
-      query: trimmed,
-      categorySlug: trimmed.isNotEmpty ? null : state.selectedCategorySlug,
-      skip: 0,
-    );
-
-    result.fold(
-      onFailure: (failure) => emit(
-        state.copyWith(
-          status: ProductListStatus.failure,
-          failure: failure,
-        ),
-      ),
-      onSuccess: (page) => emit(
-        state.copyWith(
-          status: page.items.isEmpty
-              ? ProductListStatus.empty
-              : ProductListStatus.loaded,
-          products: page.items,
-          skip: page.items.length,
-          total: page.total,
-          hasReachedMax: !page.hasMore,
-          failure: null,
-        ),
-      ),
-    );
+    await _loadFirstPage(emit);
   }
 
   Future<void> _onCategorySelected(
     ProductListCategorySelected event,
     Emitter<ProductListState> emit,
   ) async {
-    if (event.slug == state.selectedCategorySlug && state.searchQuery.isEmpty) {
+    if (event.slug == _activeCategorySlug && _activeQuery.isEmpty) {
       return;
     }
 
+    _activeCategorySlug = event.slug;
+    _activeQuery = '';
     _analytics.trackEvent(
       'category_selected',
       parameters: {'slug': event.slug ?? 'all'},
     );
 
-    emit(
-      state.copyWith(
-        status: ProductListStatus.loading,
-        selectedCategorySlug: event.slug,
-        searchQuery: '',
-        products: const [],
-        skip: 0,
-        total: 0,
-        hasReachedMax: false,
-        failure: null,
-        loadMoreFailure: null,
-      ),
-    );
-
-    final result = await _fetchPage(
-      query: '',
-      categorySlug: event.slug,
-      skip: 0,
-    );
-
-    result.fold(
-      onFailure: (failure) => emit(
-        state.copyWith(
-          status: ProductListStatus.failure,
-          failure: failure,
-        ),
-      ),
-      onSuccess: (page) => emit(
-        state.copyWith(
-          status: page.items.isEmpty
-              ? ProductListStatus.empty
-              : ProductListStatus.loaded,
-          products: page.items,
-          skip: page.items.length,
-          total: page.total,
-          hasReachedMax: !page.hasMore,
-          failure: null,
-        ),
-      ),
-    );
+    await _loadFirstPage(emit);
   }
 
   Future<void> _onRetried(
     ProductListRetried event,
     Emitter<ProductListState> emit,
-  ) async {
-    if (state.categories.isEmpty &&
-        state.searchQuery.isEmpty &&
-        state.selectedCategorySlug == null) {
-      await _onStarted(const ProductListStarted(), emit);
-      return;
-    }
+  ) =>
+      _loadFirstPage(emit);
 
-    emit(state.copyWith(status: ProductListStatus.loading, failure: null));
-    final result = await _fetchPage(
-      query: state.searchQuery,
-      categorySlug: state.selectedCategorySlug,
-      skip: 0,
-    );
-
+  Future<void> _loadFirstPage(Emitter<ProductListState> emit) async {
+    emit(const ProductListLoading());
+    final result = await _fetchPage(skip: 0);
     result.fold(
-      onFailure: (failure) => emit(
-        state.copyWith(
-          status: ProductListStatus.failure,
-          failure: failure,
-        ),
-      ),
-      onSuccess: (page) => emit(
-        state.copyWith(
-          status: page.items.isEmpty
-              ? ProductListStatus.empty
-              : ProductListStatus.loaded,
-          products: page.items,
-          skip: page.items.length,
-          total: page.total,
-          hasReachedMax: !page.hasMore,
-          failure: null,
-        ),
-      ),
+      onFailure: (failure) => emit(ProductListFailure(failure)),
+      onSuccess: (page) => _emitFirstPage(page, emit),
     );
   }
 
-  Future<Result<PaginatedProducts>> _fetchPage({
-    required String query,
-    required String? categorySlug,
-    required int skip,
-  }) {
-    if (query.isNotEmpty) {
+  void _emitFirstPage(
+    PaginatedProducts page,
+    Emitter<ProductListState> emit,
+  ) {
+    _total = page.total;
+    if (page.items.isEmpty) {
+      emit(ProductListEmpty(searchQuery: _activeQuery));
+      return;
+    }
+    emit(ProductListLoaded(products: page.items));
+  }
+
+  Future<Result<PaginatedProducts>> _fetchPage({required int skip}) {
+    if (_activeQuery.isNotEmpty) {
       return _searchProducts(
-        query: query,
+        query: _activeQuery,
         limit: 10,
         skip: skip,
       );
     }
-    if (categorySlug != null) {
+    if (_activeCategorySlug != null) {
       return _getProductsByCategory(
-        slug: categorySlug,
+        slug: _activeCategorySlug!,
         limit: 10,
         skip: skip,
       );

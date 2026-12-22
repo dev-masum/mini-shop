@@ -1,45 +1,33 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/di/injection.dart';
 import '../../../../core/error/failures.dart';
-import '../../../../core/router/app_routes.dart';
 import '../../../../core/extensions/snackbar_context_extension.dart';
 import '../../../../core/extensions/theme_context_extension.dart';
+import '../../../../core/router/app_routes.dart';
+import '../../../../core/router/error_page.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/widgets/empty_state_view.dart';
-import '../../../../core/router/error_page.dart';
 import '../bloc/product_list_bloc.dart';
 import '../bloc/product_list_event.dart';
 import '../bloc/product_list_state.dart';
+import '../cubit/category_cubit.dart';
+import '../cubit/category_state.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/category_chips_bar.dart';
 import '../widgets/product_card.dart';
 import '../widgets/product_grid_shimmer.dart';
 import '../widgets/product_search_bar.dart';
 
-class ProductListPage extends StatelessWidget {
+class ProductListPage extends StatefulWidget {
   const ProductListPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider<ProductListBloc>(
-      create: (_) =>
-          sl<ProductListBloc>()..add(const ProductListEvent.started()),
-      child: const _ProductListView(),
-    );
-  }
+  State<ProductListPage> createState() => _ProductListPageState();
 }
 
-class _ProductListView extends StatefulWidget {
-  const _ProductListView();
-
-  @override
-  State<_ProductListView> createState() => _ProductListViewState();
-}
-
-class _ProductListViewState extends State<_ProductListView> {
+class _ProductListPageState extends State<ProductListPage> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
 
@@ -66,6 +54,23 @@ class _ProductListViewState extends State<_ProductListView> {
     }
   }
 
+  Future<void> _onRefresh() async {
+    final bloc = context.read<ProductListBloc>();
+    final categoryCubit = context.read<CategoryCubit>();
+    if (categoryCubit.state.categories.isEmpty) {
+      categoryCubit.loadCategories();
+    }
+    bloc.add(const ProductListEvent.refreshed());
+    await bloc.stream.firstWhere(
+      (next) => switch (next) {
+        ProductListLoaded(:final isRefreshing) => !isRefreshing,
+        ProductListEmpty(:final isRefreshing) => !isRefreshing,
+        _ => true,
+      },
+      orElse: () => bloc.state,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,9 +84,8 @@ class _ProductListViewState extends State<_ProductListView> {
             builder: (context, mode) {
               final isDark = mode == ThemeMode.dark;
               return IconButton(
-                tooltip: isDark
-                    ? 'Switch to light mode'
-                    : 'Switch to dark mode',
+                tooltip:
+                    isDark ? 'Switch to light mode' : 'Switch to dark mode',
                 icon: Icon(
                   isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
                 ),
@@ -93,53 +97,81 @@ class _ProductListViewState extends State<_ProductListView> {
           const SizedBox(width: 4),
         ],
       ),
-      body: BlocListener<ProductListBloc, ProductListState>(
-        listenWhen: (prev, curr) =>
-            prev.refreshErrorVersion != curr.refreshErrorVersion &&
-            curr.refreshFailure != null,
-        listener: (context, state) {
-          context.showSnackBar(
-            state.refreshFailure!.message,
-            actionLabel: 'Retry',
-            onAction: () => context.read<ProductListBloc>().add(
-                  const ProductListEvent.refreshed(),
-                ),
-          );
-        },
+      body: MultiBlocListener(
+        listeners: [
+          BlocListener<ProductListBloc, ProductListState>(
+            listenWhen: (prev, curr) =>
+                curr is ProductListLoaded &&
+                curr.refreshFailure != null &&
+                (prev is! ProductListLoaded ||
+                    prev.refreshErrorVersion != curr.refreshErrorVersion),
+            listener: (context, state) {
+              if (state is! ProductListLoaded || state.refreshFailure == null) {
+                return;
+              }
+              context.showSnackBar(
+                state.refreshFailure!.message,
+                actionLabel: 'Retry',
+                onAction: () => context.read<ProductListBloc>().add(
+                      const ProductListEvent.refreshed(),
+                    ),
+              );
+            },
+          ),
+          BlocListener<CategoryCubit, CategoryState>(
+            listenWhen: (prev, curr) => prev.selectedSlug != curr.selectedSlug,
+            listener: (context, state) {
+              if (_searchController.text.isNotEmpty &&
+                  state.selectedSlug != null) {
+                _searchController.clear();
+              }
+              context.read<ProductListBloc>().add(
+                    ProductListEvent.categorySelected(state.selectedSlug),
+                  );
+            },
+          ),
+        ],
         child: Column(
           children: [
             ProductSearchBar(
               controller: _searchController,
-              onChanged: (value) => context.read<ProductListBloc>().add(
-                ProductListEvent.searchQueryChanged(value),
-              ),
+              onChanged: (value) {
+                if (value.trim().isNotEmpty) {
+                  context.read<CategoryCubit>().clearSelection();
+                }
+                context.read<ProductListBloc>().add(
+                      ProductListEvent.searchQueryChanged(value),
+                    );
+              },
               onClear: () {
                 _searchController.clear();
                 context.read<ProductListBloc>().add(
-                  const ProductListEvent.searchQueryChanged(''),
-                );
+                      const ProductListEvent.searchQueryChanged(''),
+                    );
               },
             ),
-            BlocBuilder<ProductListBloc, ProductListState>(
-              buildWhen: (prev, curr) =>
-                  prev.categories != curr.categories ||
-                  prev.selectedCategorySlug != curr.selectedCategorySlug,
-              builder: (context, state) {
-                if (state.categories.isEmpty) {
+            BlocBuilder<CategoryCubit, CategoryState>(
+              builder: (context, categoryState) {
+                if (categoryState.categories.isEmpty) {
                   return const SizedBox.shrink();
                 }
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: CategoryChipsBar(
-                    categories: state.categories,
-                    selectedSlug: state.selectedCategorySlug,
+                    categories: categoryState.categories,
+                    selectedSlug: categoryState.selectedSlug,
                     onSelected: (slug) {
                       if (_searchController.text.isNotEmpty) {
                         _searchController.clear();
                       }
-                      context.read<ProductListBloc>().add(
-                        ProductListEvent.categorySelected(slug),
-                      );
+                      final categoryCubit = context.read<CategoryCubit>();
+                      if (slug == categoryState.selectedSlug) {
+                        context.read<ProductListBloc>().add(
+                              ProductListEvent.categorySelected(slug),
+                            );
+                      } else {
+                        categoryCubit.selectCategory(slug);
+                      }
                     },
                   ),
                 );
@@ -148,82 +180,80 @@ class _ProductListViewState extends State<_ProductListView> {
             Expanded(
               child: BlocBuilder<ProductListBloc, ProductListState>(
                 builder: (context, state) {
-                  return switch (state.status) {
-                    ProductListStatus.initial ||
-                    ProductListStatus.loading => const ProductGridShimmer(),
-                    ProductListStatus.failure => ErrorPage(
-                      isOffline: state.failure is NetworkFailure,
-                      message:
-                          state.failure?.message ?? 'Could not load products.',
-                      onRetry: () => context.read<ProductListBloc>().add(
-                        const ProductListEvent.retried(),
+                  return switch (state) {
+                    ProductListInitial() ||
+                    ProductListLoading() =>
+                      const ProductGridShimmer(),
+                    ProductListFailure(:final failure) => ErrorPage(
+                        isOffline: failure is NetworkFailure,
+                        message: failure.message,
+                        onRetry: () {
+                          context.read<ProductListBloc>().add(
+                            const ProductListEvent.retried(),
+                          );
+                          final categoryCubit = context.read<CategoryCubit>();
+                          if (categoryCubit.state.categories.isEmpty) {
+                            categoryCubit.loadCategories();
+                          }
+                        },
                       ),
-                    ),
-                    ProductListStatus.empty => RefreshIndicator(
-                      onRefresh: () async => context
-                          .read<ProductListBloc>()
-                          .add(const ProductListEvent.refreshed()),
-                      child: ListView(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        children: [
-                          const SizedBox(height: 120),
-                          EmptyStateView(
-                            icon: Icons.search_off_rounded,
-                            title: 'No products found',
-                            subtitle: state.searchQuery.isNotEmpty
-                                ? 'Try a different keyword for "${state.searchQuery}".'
-                                : 'No items available in this category.',
-                          ),
-                        ],
-                      ),
-                    ),
-                    ProductListStatus.loaded => RefreshIndicator(
-                      onRefresh: () async {
-                        final bloc = context.read<ProductListBloc>();
-                        bloc.add(const ProductListEvent.refreshed());
-                        await bloc.stream.firstWhere(
-                          (next) => next.status != ProductListStatus.loading,
-                        );
-                      },
-                      child: CustomScrollView(
-                        controller: _scrollController,
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        slivers: [
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                            sliver: SliverGrid(
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: context.appSizes.md,
-                                    mainAxisSpacing: context.appSizes.md,
-                                    mainAxisExtent:
-                                        context.appSizes.gridMainAxisExtent,
-                                  ),
-                              delegate: SliverChildBuilderDelegate((
-                                context,
-                                index,
-                              ) {
-                                final product = state.products[index];
-                                return ProductCard(
-                                  product: product,
-                                  onTap: () => context.pushNamed(
-                                    AppRoutes.productDetail.name,
-                                    pathParameters: {
-                                      'id': product.id.toString(),
-                                    },
-                                    extra: product,
-                                  ),
-                                );
-                              }, childCount: state.products.length),
+                    ProductListEmpty(:final searchQuery) => RefreshIndicator(
+                        onRefresh: _onRefresh,
+                        child: ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: [
+                            const SizedBox(height: 120),
+                            EmptyStateView(
+                              icon: Icons.search_off_rounded,
+                              title: 'No products found',
+                              subtitle: searchQuery.isNotEmpty
+                                  ? 'Try a different keyword for "$searchQuery".'
+                                  : 'No items available in this category.',
                             ),
-                          ),
-                          SliverToBoxAdapter(
-                            child: _PaginationFooter(state: state),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
+                    ProductListLoaded() => RefreshIndicator(
+                        onRefresh: _onRefresh,
+                        child: CustomScrollView(
+                          controller: _scrollController,
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          slivers: [
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                              sliver: SliverGrid(
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  crossAxisSpacing: context.appSizes.md,
+                                  mainAxisSpacing: context.appSizes.md,
+                                  mainAxisExtent:
+                                      context.appSizes.gridMainAxisExtent,
+                                ),
+                                delegate: SliverChildBuilderDelegate((
+                                  context,
+                                  index,
+                                ) {
+                                  final product = state.products[index];
+                                  return ProductCard(
+                                    product: product,
+                                    onTap: () => context.pushNamed(
+                                      AppRoutes.productDetail.name,
+                                      pathParameters: {
+                                        'id': product.id.toString(),
+                                      },
+                                      extra: product,
+                                    ),
+                                  );
+                                }, childCount: state.products.length),
+                              ),
+                            ),
+                            SliverToBoxAdapter(
+                              child: _PaginationFooter(state: state),
+                            ),
+                          ],
+                        ),
+                      ),
                   };
                 },
               ),
@@ -238,7 +268,7 @@ class _ProductListViewState extends State<_ProductListView> {
 class _PaginationFooter extends StatelessWidget {
   const _PaginationFooter({required this.state});
 
-  final ProductListState state;
+  final ProductListLoaded state;
 
   @override
   Widget build(BuildContext context) {
@@ -264,8 +294,8 @@ class _PaginationFooter extends StatelessWidget {
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => context.read<ProductListBloc>().add(
-                const ProductListEvent.loadMore(),
-              ),
+                    const ProductListEvent.loadMore(),
+                  ),
               icon: const Icon(Icons.refresh_rounded, size: 18),
               label: const Text('Retry loading more'),
             ),

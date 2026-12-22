@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CartState {
 
- List<CartItem> get items; bool get isHydrated;
+ List<CartItem> get items; Failure? get error; int get errorVersion;
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $CartStateCopyWith<CartState> get copyWith => _$CartStateCopyWithImpl<CartState>
 @override
 bool operator ==(Object other) {
   final _this = this as CartState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CartState&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.isHydrated, _this.isHydrated) || other.isHydrated == _this.isHydrated));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CartState&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.errorVersion, _this.errorVersion) || other.errorVersion == _this.errorVersion));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CartState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.isHydrated);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.error,_this.errorVersion);
 }
 
 @override
 String toString() {
   final _this = this as CartState;
-  return 'CartState(items: ${_this.items}, isHydrated: ${_this.isHydrated})';
+  return 'CartState(items: ${_this.items}, error: ${_this.error}, errorVersion: ${_this.errorVersion})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $CartStateCopyWith<$Res>  {
   factory $CartStateCopyWith(CartState value, $Res Function(CartState) _then) = _$CartStateCopyWithImpl;
 @useResult
 $Res call({
- List<CartItem> items, bool isHydrated
+ List<CartItem> items, Failure? error, int errorVersion
 });
 
 
@@ -68,11 +68,12 @@ class _$CartStateCopyWithImpl<$Res>
 
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? isHydrated = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? error = freezed,Object? errorVersion = null,}) {
   return _then(CartState(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
-as List<CartItem>,isHydrated: null == isHydrated ? _self.isHydrated : isHydrated // ignore: cast_nullable_to_non_nullable
-as bool,
+as List<CartItem>,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as Failure?,errorVersion: null == errorVersion ? _self.errorVersion : errorVersion // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
@@ -157,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CartItem> items,  bool isHydrated)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CartItem> items,  Failure? error,  int errorVersion)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CartState() when $default != null:
-return $default(_that.items,_that.isHydrated);case _:
+return $default(_that.items,_that.error,_that.errorVersion);case _:
   return orElse();
 
 }
@@ -178,10 +179,10 @@ return $default(_that.items,_that.isHydrated);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CartItem> items,  bool isHydrated)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CartItem> items,  Failure? error,  int errorVersion)  $default,) {final _that = this;
 switch (_that) {
 case _CartState():
-return $default(_that.items,_that.isHydrated);case _:
+return $default(_that.items,_that.error,_that.errorVersion);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -198,10 +199,10 @@ return $default(_that.items,_that.isHydrated);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CartItem> items,  bool isHydrated)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CartItem> items,  Failure? error,  int errorVersion)?  $default,) {final _that = this;
 switch (_that) {
 case _CartState() when $default != null:
-return $default(_that.items,_that.isHydrated);case _:
+return $default(_that.items,_that.error,_that.errorVersion);case _:
   return null;
 
 }
@@ -213,7 +214,7 @@ return $default(_that.items,_that.isHydrated);case _:
 
 
 class _CartState extends CartState {
-  const _CartState({ List<CartItem> items = const <CartItem>[], this.isHydrated = false}): _items = items,super._();
+  const _CartState({ List<CartItem> items = const <CartItem>[], this.error, this.errorVersion = 0}): _items = items,super._();
   
 
  final  List<CartItem> _items;
@@ -223,7 +224,8 @@ class _CartState extends CartState {
   return EqualUnmodifiableListView(_items);
 }
 
-@override@JsonKey() final  bool isHydrated;
+@override final  Failure? error;
+@override@JsonKey() final  int errorVersion;
 
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
@@ -235,18 +237,18 @@ _$CartStateCopyWith<_CartState> get copyWith => __$CartStateCopyWithImpl<_CartSt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CartState&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.isHydrated, isHydrated) || other.isHydrated == isHydrated));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CartState&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.error, error) || other.error == error)&&(identical(other.errorVersion, errorVersion) || other.errorVersion == errorVersion));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),isHydrated);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),error,errorVersion);
 }
 
 @override
 String toString() {
-    return 'CartState(items: $items, isHydrated: $isHydrated)';
+    return 'CartState(items: $items, error: $error, errorVersion: $errorVersion)';
 }
 
 
@@ -257,7 +259,7 @@ abstract mixin class _$CartStateCopyWith<$Res> implements $CartStateCopyWith<$Re
   factory _$CartStateCopyWith(_CartState value, $Res Function(_CartState) _then) = __$CartStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<CartItem> items, bool isHydrated
+ List<CartItem> items, Failure? error, int errorVersion
 });
 
 
@@ -274,11 +276,12 @@ class __$CartStateCopyWithImpl<$Res>
 
 /// Create a copy of CartState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? isHydrated = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? items = null,Object? error = freezed,Object? errorVersion = null,}) {
   return _then(_CartState(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
-as List<CartItem>,isHydrated: null == isHydrated ? _self.isHydrated : isHydrated // ignore: cast_nullable_to_non_nullable
-as bool,
+as List<CartItem>,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as Failure?,errorVersion: null == errorVersion ? _self.errorVersion : errorVersion // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
